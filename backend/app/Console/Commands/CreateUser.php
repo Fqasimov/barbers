@@ -77,6 +77,7 @@ class CreateUser extends Command
         $user->email_verified_at ??= now();
         $user->save();
         $user->tokens()->delete();
+        $user->deviceLogins()->delete();
 
         $this->info("Saved {$user->email} ({$user->id}).");
 

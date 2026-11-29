@@ -1,6 +1,7 @@
 import { ArrowLeftRight, Check } from 'lucide-react-native';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
+import { requireSignIn } from '@/auth/flow';
 import { useI18n } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { useCompareEnabled } from '@/hooks/useVisibleSalons';
@@ -16,6 +17,7 @@ export function useCompareToggle(salonId: string) {
   const comparing = useStore((s) => s.compare.includes(salonId));
   const toggleCompare = useStore((s) => s.toggleCompare);
   const toggle = () => {
+    if (!requireSignIn('signInToCompare', i18n.t('signInToCompare'))) return;
     const ok = toggleCompare(salonId);
     if (!ok) toast(i18n.t('compareLimit'), 'info');
   };

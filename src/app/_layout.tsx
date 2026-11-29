@@ -1,4 +1,10 @@
-import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, useFonts } from '@expo-google-fonts/geist';
+import {
+  Geist_400Regular,
+  Geist_500Medium,
+  Geist_600SemiBold,
+  Geist_700Bold,
+  useFonts,
+} from '@expo-google-fonts/geist';
 import { GeistMono_500Medium } from '@expo-google-fonts/geist-mono';
 import { Onest_800ExtraBold } from '@expo-google-fonts/onest';
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider as NavThemeProvider, usePathname } from 'expo-router';
@@ -9,6 +15,7 @@ import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { useRemembered } from '@/auth/remembered';
 import { useSession } from '@/auth/useSession';
 import { BrandIntro } from '@/components/splash/BrandIntro';
 import { Toaster } from '@/components/Toaster';
@@ -117,11 +124,16 @@ function App() {
   const { width } = useWindowDimensions();
   const desktop = wide && width >= WIDE_MIN;
   const asked = useRef(false);
+  // Signed out with an account remembered on this device: offer "Continue as …" again on launch.
+  const remembered = useRemembered((s) => !!s.account);
+  const rememberedReady = useRemembered((s) => s.hydrated);
   useEffect(() => {
-    if (asked.current || !hydrated || !sessionReady || signedIn || authPrompted || !onHome) return;
+    if (asked.current || !hydrated || !sessionReady || !rememberedReady || signedIn || !onHome) return;
+    if (authPrompted && !remembered) return;
+    if (isSite) return;
     asked.current = true;
     router.push('/auth');
-  }, [hydrated, sessionReady, signedIn, authPrompted, onHome]);
+  }, [hydrated, sessionReady, rememberedReady, remembered, signedIn, authPrompted, onHome]);
 
   const offWeb = isSite && !isWebAllowed(pathname);
   // Remember that this browser has signed in to the salon panel (kept after sign-out), so the
@@ -186,6 +198,8 @@ function App() {
                 name="auth/index"
                 options={{ presentation: 'fullScreenModal', animation: reduced ? 'fade' : 'slide_from_bottom' }}
               />
+              <Stack.Screen name="auth/customer" />
+              <Stack.Screen name="auth/business" />
               <Stack.Screen name="auth/sign-in" />
               <Stack.Screen name="auth/register" />
               <Stack.Screen name="auth/verify" options={{ gestureEnabled: false }} />

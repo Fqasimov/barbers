@@ -143,7 +143,11 @@ export const plans: Plan[] = [
     blurb: L('Tək salon üçün', 'Для одного салона', 'For a single salon'),
     unlocks: withPage,
     features: [
-      L('Xəritədə yer, QR rəylər və foto qalereya', 'Место на карте, отзывы по QR и фотогалерея', 'On the map, with QR reviews and a photo gallery'),
+      L(
+        'Xəritədə yer, QR rəylər və foto qalereya',
+        'Место на карте, отзывы по QR и фотогалерея',
+        'On the map, with QR reviews and a photo gallery',
+      ),
       L('Onlayn bron və təqvim', 'Онлайн-запись и календарь', 'Online booking and calendar'),
       L(
         'Instagram bio üçün bron linki: ustalar, saatlar, boş vaxtlar',
@@ -236,7 +240,6 @@ export const plans: Plan[] = [
     ],
   },
 ];
-
 
 /** Unknown ids (a retired plan cached on the device) read as Pro, as the server migrated them. */
 export const planById = (id: PlanId | string) => plans.find((p) => p.id === id) ?? plans.find((p) => p.id === 'pro')!;

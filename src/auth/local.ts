@@ -45,6 +45,8 @@ type Db = {
   businesses: Business[];
   otps: StoredOtp[];
   sessions: { token: string; userId: string }[];
+  /** Remembered devices: key → user. */
+  devices?: Record<string, string>;
   resets: { token: string; email: string; expiresAt: number }[];
 };
 
@@ -90,7 +92,11 @@ function demoBarbershop(): Business {
     whatsapp: '994501234567',
     hours: { open: '10:00', close: '21:00' },
     closedDays: [0],
-    about: L('Klassik və müasir kişi kəsimləri.', 'Классические и современные мужские стрижки.', 'Classic and modern men’s cuts.'),
+    about: L(
+      'Klassik və müasir kişi kəsimləri.',
+      'Классические и современные мужские стрижки.',
+      'Classic and modern men’s cuts.',
+    ),
     role: 'owner',
     subscription: settle({
       plan: 'pro',
@@ -100,13 +106,61 @@ function demoBarbershop(): Business {
       trialEndsAt: new Date(now + TRIAL_DAYS * 86_400_000).toISOString(),
     }),
     services: [
-      { id: 's_demo_cut', key: 'haircut', name: L('Saç kəsimi', 'Стрижка', 'Haircut'), category: 'barber', durationMin: 45, price: 25, deposit: { type: 'none', value: 0 } },
-      { id: 's_demo_fade', key: 'fade', name: L('Fade', 'Фейд', 'Fade'), category: 'barber', durationMin: 60, price: 35, deposit: { type: 'none', value: 0 } },
-      { id: 's_demo_beard', key: 'beard', name: L('Saqqal', 'Борода', 'Beard trim'), category: 'barber', durationMin: 30, price: 15, deposit: { type: 'none', value: 0 } },
+      {
+        id: 's_demo_cut',
+        key: 'haircut',
+        name: L('Saç kəsimi', 'Стрижка', 'Haircut'),
+        category: 'barber',
+        durationMin: 45,
+        price: 25,
+        deposit: { type: 'none', value: 0 },
+      },
+      {
+        id: 's_demo_fade',
+        key: 'fade',
+        name: L('Fade', 'Фейд', 'Fade'),
+        category: 'barber',
+        durationMin: 60,
+        price: 35,
+        deposit: { type: 'none', value: 0 },
+      },
+      {
+        id: 's_demo_beard',
+        key: 'beard',
+        name: L('Saqqal', 'Борода', 'Beard trim'),
+        category: 'barber',
+        durationMin: 30,
+        price: 15,
+        deposit: { type: 'none', value: 0 },
+      },
     ],
     masters: [
-      { id: 'm_demo_1', name: 'Rauf Məmmədov', role: L('Bərbər', 'Барбер', 'Barber'), years: 8, rating: 0, reviewCount: 0, serviceIds: ['s_demo_cut', 's_demo_fade', 's_demo_beard'], workDays: days, shift: { start: '10:00', end: '20:00' }, tone: 'oxblood', languages: ['az', 'ru'] },
-      { id: 'm_demo_2', name: 'Elvin Quliyev', role: L('Bərbər', 'Барбер', 'Barber'), years: 4, rating: 0, reviewCount: 0, serviceIds: ['s_demo_cut', 's_demo_beard'], workDays: days, shift: { start: '12:00', end: '21:00' }, tone: 'navy', languages: ['az', 'en'] },
+      {
+        id: 'm_demo_1',
+        name: 'Rauf Məmmədov',
+        role: L('Bərbər', 'Барбер', 'Barber'),
+        years: 8,
+        rating: 0,
+        reviewCount: 0,
+        serviceIds: ['s_demo_cut', 's_demo_fade', 's_demo_beard'],
+        workDays: days,
+        shift: { start: '10:00', end: '20:00' },
+        tone: 'oxblood',
+        languages: ['az', 'ru'],
+      },
+      {
+        id: 'm_demo_2',
+        name: 'Elvin Quliyev',
+        role: L('Bərbər', 'Барбер', 'Barber'),
+        years: 4,
+        rating: 0,
+        reviewCount: 0,
+        serviceIds: ['s_demo_cut', 's_demo_beard'],
+        workDays: days,
+        shift: { start: '12:00', end: '21:00' },
+        tone: 'navy',
+        languages: ['az', 'en'],
+      },
     ],
     photos: [],
   };
@@ -166,11 +220,39 @@ function demoShowroom(): Business {
       trialEndsAt: new Date(now + TRIAL_DAYS * 86_400_000).toISOString(),
     }),
     services: [
-      { id: 's_dc_visit', key: 'showroom', name: L('Showroom ziyarəti', 'Визит в шоурум', 'Showroom visit'), category: 'couture', durationMin: 60, price: 0, deposit: { type: 'none', value: 0 } },
-      { id: 's_dc_fit', key: 'fitting', name: L('Ölçü və uyğunlaşdırma', 'Примерка и подгонка', 'Fitting and alterations'), category: 'couture', durationMin: 45, price: 0, deposit: { type: 'none', value: 0 } },
+      {
+        id: 's_dc_visit',
+        key: 'showroom',
+        name: L('Showroom ziyarəti', 'Визит в шоурум', 'Showroom visit'),
+        category: 'couture',
+        durationMin: 60,
+        price: 0,
+        deposit: { type: 'none', value: 0 },
+      },
+      {
+        id: 's_dc_fit',
+        key: 'fitting',
+        name: L('Ölçü və uyğunlaşdırma', 'Примерка и подгонка', 'Fitting and alterations'),
+        category: 'couture',
+        durationMin: 45,
+        price: 0,
+        deposit: { type: 'none', value: 0 },
+      },
     ],
     masters: [
-      { id: 'm_dc_1', name: 'Leyla Həsənova', role: L('Stilist', 'Стилист', 'Stylist'), years: 6, rating: 0, reviewCount: 0, serviceIds: ['s_dc_visit', 's_dc_fit'], workDays: days, shift: { start: '11:00', end: '20:00' }, tone: 'oxblood', languages: ['az', 'ru', 'en'] },
+      {
+        id: 'm_dc_1',
+        name: 'Leyla Həsənova',
+        role: L('Stilist', 'Стилист', 'Stylist'),
+        years: 6,
+        rating: 0,
+        reviewCount: 0,
+        serviceIds: ['s_dc_visit', 's_dc_fit'],
+        workDays: days,
+        shift: { start: '11:00', end: '20:00' },
+        tone: 'oxblood',
+        languages: ['az', 'ru', 'en'],
+      },
     ],
     photos: [],
   };
@@ -206,7 +288,8 @@ async function load(): Promise<Db> {
 function settleAll(db: Db): Db {
   for (const b of db.businesses) {
     if (!b.subscription) continue;
-    if (!['sade', 'ferdi', 'start', 'pro', 'couture', 'couture_plus'].includes(b.subscription.plan)) b.subscription.plan = 'pro';
+    if (!['sade', 'ferdi', 'start', 'pro', 'couture', 'couture_plus'].includes(b.subscription.plan))
+      b.subscription.plan = 'pro';
     b.subscription = settle(b.subscription);
   }
   return db;
@@ -512,6 +595,34 @@ export const localApi: AuthApi = {
         });
     await save(db);
     return copy(business);
+  },
+
+  async issueDeviceKey(token) {
+    const db = await load();
+    const user = userFor(db, token);
+    const key = randomHex(32);
+    db.devices = { ...db.devices, [key]: user.id };
+    await save(db);
+    return key;
+  },
+
+  async deviceLogin(deviceKey) {
+    await pause();
+    const db = await load();
+    const userId = db.devices?.[deviceKey];
+    const user = userId ? db.users.find((u) => u.id === userId) : undefined;
+    if (!user) throw new AuthError('device_login_invalid');
+    delete db.devices![deviceKey];
+    const next = randomHex(32);
+    db.devices![next] = user.id;
+    await save(db);
+    return { ...(await openSession(db, user)), deviceKey: next };
+  },
+
+  async forgetDevice(deviceKey) {
+    const db = await load();
+    if (db.devices) delete db.devices[deviceKey];
+    await save(db);
   },
 
   async logout(token) {

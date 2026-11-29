@@ -9,7 +9,7 @@ import { authApi } from './index';
 import type { Business, Session, User } from './types';
 
 /** Keychain / Keystore on phones; localStorage on web, where SecureStore doesn't exist. */
-const secureStorage: StateStorage =
+export const secureStorage: StateStorage =
   Platform.OS === 'web'
     ? {
         getItem: (k) => globalThis.localStorage?.getItem(k) ?? null,
