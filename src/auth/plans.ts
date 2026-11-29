@@ -107,19 +107,24 @@ export const plans: Plan[] = [
     masters: 1,
     features: [
       L(
-        'Start planındakı hər şey, bir nəfər üçün',
-        'Всё из тарифа Start для одного человека',
-        'Everything in Start, for one person',
+        'Bir nəfər üçün: siz həm sahibsiniz, həm usta',
+        'Для одного человека: вы и владелец, и мастер',
+        'For one person: you are the owner and the master',
       ),
       L(
-        'Instagram bio üçün bron linki: yazilnow.az/u/adınız',
-        'Ссылка для записи в био Instagram: yazilnow.az/u/имя',
-        'A booking link for your Instagram bio: yazilnow.az/u/yourname',
+        'Öz səhifəniz və Instagram bio üçün bron linki',
+        'Своя страница и ссылка для записи в био Instagram',
+        'Your own page and a booking link for your Instagram bio',
       ),
       L(
         'Onlayn bron, təqvim və xatırlatmalar',
         'Онлайн-запись, календарь и напоминания',
         'Online booking, calendar and reminders',
+      ),
+      L(
+        'Xəritədə yer, QR rəylər və foto qalereya',
+        'Место на карте, отзывы по QR и фотогалерея',
+        'On the map, QR reviews and a photo gallery',
       ),
       L(
         'Salonda işləyirsinizsə də, öz səhifəniz olur',

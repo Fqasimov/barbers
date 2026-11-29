@@ -599,19 +599,24 @@ export const plans: Plan[] = [
     blurb: { az: 'Tək işləyən usta üçün', ru: 'Для мастера, работающего один', en: 'For one master working solo' },
     features: [
       {
-        az: 'Start planındakı hər şey, bir nəfər üçün',
-        ru: 'Всё из тарифа Start для одного человека',
-        en: 'Everything in Start, for one person',
+        az: 'Bir nəfər üçün: siz həm sahibsiniz, həm usta',
+        ru: 'Для одного человека: вы и владелец, и мастер',
+        en: 'For one person: you are the owner and the master',
       },
       {
-        az: 'Instagram bio üçün bron linki: yazilnow.az/u/adınız',
-        ru: 'Ссылка для записи в био Instagram: yazilnow.az/u/имя',
-        en: 'A booking link for your Instagram bio: yazilnow.az/u/yourname',
+        az: 'Öz səhifəniz və Instagram bio üçün bron linki',
+        ru: 'Своя страница и ссылка для записи в био Instagram',
+        en: 'Your own page and a booking link for your Instagram bio',
       },
       {
         az: 'Onlayn bron, təqvim və xatırlatmalar',
         ru: 'Онлайн-запись, календарь и напоминания',
         en: 'Online booking, calendar and reminders',
+      },
+      {
+        az: 'Xəritədə yer, QR rəylər və foto qalereya',
+        ru: 'Место на карте, отзывы по QR и фотогалерея',
+        en: 'On the map, QR reviews and a photo gallery',
       },
       {
         az: 'Salonda işləyirsinizsə də, öz səhifəniz olur',

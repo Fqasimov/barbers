@@ -483,7 +483,8 @@ const styles = StyleSheet.create({
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5 },
-  price: { fontFamily: fonts.semibold, fontSize: 34, letterSpacing: -1, marginTop: 6 },
+  // Its own line height: the body text's is shorter than these digits, which clipped their tops.
+  price: { fontFamily: fonts.semibold, fontSize: 34, lineHeight: 42, letterSpacing: -1, marginTop: 6 },
   features: { gap: 8, marginTop: 10 },
   feature: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
   formError: { padding: 12, borderRadius: 10 },
