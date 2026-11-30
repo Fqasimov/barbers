@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\AdminAuthenticate;
 use App\Models\Admin;
 use App\Models\AdminAction;
 use App\Models\Business;
@@ -33,7 +34,7 @@ class AdminTest extends TestCase
     private function signIn(?Admin $admin = null): Admin
     {
         $admin ??= $this->admin();
-        $this->actingAs($admin, 'admin')->withSession(['admin_seen' => now()->getTimestamp(), 'admin_key' => \App\Http\Middleware\AdminAuthenticate::credentialKey($admin)]);
+        $this->actingAs($admin, 'admin')->withSession(['admin_seen' => now()->getTimestamp(), 'admin_key' => AdminAuthenticate::credentialKey($admin)]);
 
         return $admin;
     }
@@ -97,7 +98,7 @@ class AdminTest extends TestCase
         $this->assertGuest('admin');
 
         $admin->forceFill(['disabled_at' => now()])->save();
-        $this->actingAs($admin->fresh(), 'admin')->withSession(['admin_seen' => now()->getTimestamp(), 'admin_key' => \App\Http\Middleware\AdminAuthenticate::credentialKey($admin)])
+        $this->actingAs($admin->fresh(), 'admin')->withSession(['admin_seen' => now()->getTimestamp(), 'admin_key' => AdminAuthenticate::credentialKey($admin)])
             ->get('/admin')->assertRedirect('/admin/login');
     }
 
@@ -157,7 +158,7 @@ class AdminTest extends TestCase
             'categories' => ['nails'], 'plan' => 'ferdi', 'billing' => 'paid', 'paid_until' => now()->addMonths(3)->toDateString(), 'approve' => '1',
         ];
         $this->post('/admin/salons', $form)->assertRedirect();
-        $user = \App\Models\User::query()->where('email', 'leyla@example.com')->firstOrFail();
+        $user = User::query()->where('email', 'leyla@example.com')->firstOrFail();
         $salon = Business::query()->where('owner_id', $user->id)->firstOrFail();
         $this->assertSame(Business::LIVE, $salon->status);
         $this->assertSame('leyla-nails', $salon->slug);
@@ -167,6 +168,12 @@ class AdminTest extends TestCase
         $this->assertNotNull($user->password);
         $this->assertSame(1, $salon->masters()->count()); // Fərdi: the owner is the one master
         $this->assertDatabaseHas('admin_actions', ['action' => 'salon.create']);
+
+        // The admin can set the owner's password: they sign in with it straight away.
+        $this->post('/admin/salons', ['email' => 'pw@example.com', 'password' => 'Salon2026'] + $form)->assertRedirect();
+        $this->postJson('/api/auth/login', ['email' => 'pw@example.com', 'password' => 'Salon2026'])->assertOk();
+        // Too weak: refused.
+        $this->post('/admin/salons', ['email' => 'weak@example.com', 'password' => 'short'] + $form)->assertSessionHasErrors('password');
 
         // Fərdi without a salon name: the owner's name is used.
         $this->post('/admin/salons', ['email' => 'solo@example.com', 'first_name' => 'Aysel', 'last_name' => 'Quliyeva', 'salon_name' => ''] + $form)->assertRedirect();
@@ -180,7 +187,7 @@ class AdminTest extends TestCase
     public function test_users_list_links_to_delete(): void
     {
         $this->signIn();
-        $user = \App\Models\User::factory()->create(['email' => 'gone@example.com']);
+        $user = User::factory()->create(['email' => 'gone@example.com']);
         $this->get('/admin/users')->assertOk()->assertSee('Delete…');
         $this->get("/admin/users/{$user->id}?delete=1")->assertOk()->assertSee('id="delete"', false)->assertSee(' open', false);
     }
