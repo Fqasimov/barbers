@@ -23,3 +23,20 @@ The script below fits the cuts. Each line is short enough to say calmly in its w
 
 > Read this Azerbaijani script as a friendly, calm narrator for a 52-second app walkthrough.
 > Natural pace, warm and clear, no music, no sound effects. Leave a short pause between lines.
+
+# Horizontal cut (16:9, 27 s)
+
+Video: `out/yazilnow-ios-explainer-16x9.mp4`, 1920×1080, 27 s, no sound.
+Render: `npx remotion render ExplainerWide out/yazilnow-ios-explainer-16x9.mp4`.
+Same take, tighter: no search or map shots. About 2.5 words a second fits each window.
+
+| Time | On screen | Voiceover (AZ) |
+|---|---|---|
+| 0:00–0:03 | Launch animation | yazılnow artıq App Store-da. |
+| 0:03–0:07 | Account and code | Bir dəqiqəyə hesab yaradın, e-poçta gələn kodu yazın. |
+| 0:07–0:10 | Home | Bakının salonları və bu gün boş vaxtlar. |
+| 0:10–0:13 | Find a free time | Xidməti, günü və saatı seçin: boş vaxt tapılır. |
+| 0:13–0:16 | Salon page | Qiymətlərə, ustalara və real rəylərə baxın. |
+| 0:16–0:21 | Booking | Usta, vaxt, təsdiq: dörd toxunuşla növbə hazırdır. |
+| 0:21–0:24 | Confirmed, "Növbələr" | Bütün növbələriniz bir yerdə. |
+| 0:24–0:27 | End card | yazılnow. Ustanı tap, vaxtını tut. |

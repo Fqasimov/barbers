@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { Showcase, SHOWCASE_FRAMES } from "./ad/Showcase";
 import { Explainer, EXPLAINER_FRAMES } from "./ad/Explainer";
+import { ExplainerWide, EXPLAINER_WIDE_FRAMES } from "./ad/ExplainerWide";
 import { ReelSketch, REEL_SKETCH_FRAMES } from "./ad/ReelSketch";
 
 import { FixedAd, FixedBarber, FixedFull, FIXED_AD_FRAMES, FIXED_BARBER_FRAMES, FIXED_FULL_FRAMES } from "./ad/Fixed";
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Composition id="ReelSketch" component={ReelSketch} durationInFrames={REEL_SKETCH_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Explainer" component={Explainer} durationInFrames={EXPLAINER_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="ExplainerWide" component={ExplainerWide} durationInFrames={EXPLAINER_WIDE_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Showcase" component={Showcase} durationInFrames={SHOWCASE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Promo" component={Promo} durationInFrames={PROMO_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SalonAd" component={SalonAd} durationInFrames={SALON_AD_FRAMES} fps={30} width={1080} height={1920} />

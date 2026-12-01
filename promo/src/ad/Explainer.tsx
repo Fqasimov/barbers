@@ -20,15 +20,15 @@ const BG = "rgb(243, 238, 232)";
 
 /** Demo-build-only bits, never in the App Store app: the demo-server line and the code box. */
 const DEMO_NOTE: Hide = { from: 120, to: 262, x: 10, y: 534, w: 370, h: 34, color: BG };
-const DEMO_CODE: Hide = { from: 518, to: 610, x: 14, y: 226, w: 362, h: 130, color: BG };
+const DEMO_CODE: Hide = { from: 500, to: 610, x: 14, y: 226, w: 362, h: 130, color: BG };
 
 type Shot = { from: number; to: number; rate: number; kicker: string; title: string; hide?: Hide[] };
 const TAKE: TakeName = "client";
 export const SHOTS: Shot[] = [
   { from: 0, to: 183, rate: 1, kicker: "İndi App Store-da", title: "yazılnow iPhone-da" },
-  { from: 183, to: 518, rate: 2.2, kicker: "1 · Hesab", title: "Bir dəqiqəyə hesab yaradın", hide: [DEMO_NOTE] },
-  { from: 518, to: 603, rate: 1.2, kicker: "1 · Hesab", title: "E-poçta gələn kodu yazın", hide: [DEMO_CODE] },
-  { from: 603, to: 765, rate: 1, kicker: "2 · Kəşf edin", title: "Bakının salonları bir yerdə" },
+  { from: 183, to: 505, rate: 2.2, kicker: "1 · Hesab", title: "Bir dəqiqəyə hesab yaradın", hide: [DEMO_NOTE] },
+  { from: 505, to: 548, rate: 0.9, kicker: "1 · Hesab", title: "E-poçta gələn kodu yazın", hide: [DEMO_CODE] },
+  { from: 548, to: 765, rate: 1.1, kicker: "2 · Kəşf edin", title: "Bakının salonları bir yerdə" },
   { from: 765, to: 894, rate: 1, kicker: "2 · Kəşf edin", title: "Xidmət, salon və ya usta axtarın" },
   { from: 894, to: 1068, rate: 1.1, kicker: "2 · Kəşf edin", title: "Boş vaxtı bütün şəhərdə tapın" },
   { from: 1068, to: 1167, rate: 1, kicker: "2 · Kəşf edin", title: "Yaxınlığınızdakılar xəritədə" },
