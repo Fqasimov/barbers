@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8" />
+<title>yazılnow — salonlar və bərbərxanalar üçün</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --bg: #f2eadd; --paper: #fbf7f0; --ink: #141210; --soft: #4e4840; --muted: #7a7064; --line: rgba(20,18,16,.14); --bur: #6b1a2a; --bur-soft: #ecdcd6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Geist', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .brand { font-weight: 700; font-size: 15pt; letter-spacing: -.02em; }
+  .kicker { font-family: 'Geist Mono', monospace; font-size: 8.5pt; color: var(--bur); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 4mm; }
+  h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -.035em; margin: 0 0 6mm; font-weight: 700; }
+  h2 { font-size: 22pt; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 5mm; font-weight: 700; }
+  h3 { font-size: 12.5pt; margin: 0 0 2mm; letter-spacing: -.01em; }
+  p { font-size: 10.5pt; line-height: 1.55; color: var(--soft); margin: 0 0 3mm; }
+  .lead { font-size: 13pt; line-height: 1.5; color: var(--ink); }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; }
+  .card.rec { border: 2px solid var(--ink); }
+  .num { font-family: 'Geist Mono', monospace; font-size: 9pt; color: var(--bur); margin-bottom: 2mm; display: block; }
+  ul { margin: 2mm 0 0; padding: 0; list-style: none; }
+  li { font-size: 9.6pt; line-height: 1.45; padding-left: 5mm; position: relative; margin-bottom: 1.6mm; color: var(--ink); }
+  li::before { content: ''; position: absolute; left: 0; top: 1.6mm; width: 2.4mm; height: 1.3mm; border-left: 1.6px solid var(--ink); border-bottom: 1.6px solid var(--ink); transform: rotate(-45deg); }
+  .bad li::before { border: 0; content: '×'; top: -.2mm; left: .3mm; transform: none; color: var(--bur); font-weight: 700; }
+  .price { font-size: 30pt; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin: 3mm 0 1mm; }
+  .price small { font-size: 10pt; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .badge { display: inline-block; font-family: 'Geist Mono', monospace; font-size: 7.5pt; background: var(--ink); color: var(--bg); padding: .8mm 2.2mm; border-radius: 99px; vertical-align: middle; margin-left: 2mm; }
+  .band { background: var(--ink); color: var(--bg); border-radius: 4mm; padding: 6mm 7mm; }
+  .band p, .band li { color: #e9dfcf; }
+  .band li::before { border-color: #e9dfcf; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th, td { text-align: left; padding: 3mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: 'Geist Mono', monospace; font-size: 8pt; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  td.amt { font-weight: 700; font-size: 12pt; white-space: nowrap; }
+  tr.us td { background: var(--bur-soft); }
+  tr.us td:first-child { border-radius: 2mm 0 0 2mm; } tr.us td:last-child { border-radius: 0 2mm 2mm 0; }
+  .bars { margin-top: 2mm; }
+  .bar { display: grid; grid-template-columns: 34mm 1fr 20mm; align-items: center; gap: 3mm; margin-bottom: 2.4mm; font-size: 9.5pt; }
+  .bar .track { height: 6mm; background: rgba(20,18,16,.06); border-radius: 1.5mm; overflow: hidden; }
+  .bar .fill { height: 100%; background: #b9ada0; border-radius: 1.5mm; }
+  .bar.us .fill { background: var(--bur); }
+  .bar .v { font-weight: 700; text-align: right; }
+  .src { font-size: 7.5pt; color: var(--muted); line-height: 1.45; margin-top: 3mm; }
+  .steps { counter-reset: s; }
+  .step { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; margin-bottom: 4mm; }
+  .step b.n { font-family: 'Geist Mono', monospace; color: var(--bur); font-size: 12pt; }
+  .cover-art { position: absolute; right: -28mm; top: 16mm; width: 100mm; height: 100mm; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fbf7f0 0%, #e8decb 60%, #dcd0bc 100%); }
+  .cover-art span { position: absolute; font-weight: 700; color: var(--bur); }
+  .big-q { font-size: 15pt; line-height: 1.35; color: var(--ink); margin: 0 0 3mm; font-weight: 600; letter-spacing: -.01em; }
+  .cta { display: inline-block; background: var(--bur); color: #fff; padding: 3.5mm 6mm; border-radius: 2.5mm; font-weight: 600; font-size: 11pt; text-decoration: none; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page">
+  <div class="brand">✂︎ yazılnow</div>
+  <div class="cover-art"><span style="left:16mm;top:28mm;font-size:40pt">29 ₼</span><span style="left:16mm;top:48mm;font-size:12pt;color:#4e4840;font-weight:500">aylıq · limitsiz usta</span><span style="left:16mm;top:57mm;font-size:12pt;color:#4e4840;font-weight:500">0% komissiya</span></div>
+  <div style="margin-top:72mm;max-width:118mm">
+    <p class="kicker">Salonlar və bərbərxanalar üçün</p>
+    <h1>Zəngsiz, dəftərsiz, unudulmuş növbəsiz.</h1>
+    <p class="lead">yazılnow — müştərilərinizin Instagram-dan bir linklə özləri yazıldığı, sizin isə bütün növbələri bir təqvimdə gördüyünüz sadə onlayn qeyd sistemidir.</p>
+    <p style="margin-top:6mm"><b style="color:var(--ink)">İlk 30 gün pulsuz.</b> Kart lazım deyil, istənilən vaxt dayandıra bilərsiniz.</p>
+  </div>
+  <div style="position:absolute;left:18mm;bottom:26mm;display:flex;gap:10mm;font-size:9.5pt;color:var(--soft)">
+    <div><b style="color:var(--ink);display:block;font-size:13pt">15 dəq</b>qoşulmaq üçün</div>
+    <div><b style="color:var(--ink);display:block;font-size:13pt">Limitsiz</b>usta, əlavə ödənişsiz</div>
+    <div><b style="color:var(--ink);display:block;font-size:13pt">0%</b>növbədən komissiya</div>
+    <div><b style="color:var(--ink);display:block;font-size:13pt">AZ · RU · EN</b>müştərilər üçün</div>
+  </div>
+  <div class="foot"><span>yazilnow.az</span><span>Bakıda, Bakı üçün qurulub</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="page">
+  <p class="kicker">Problem</p>
+  <h2>Hər gün eyni mənzərə.</h2>
+  <p class="lead" style="max-width:150mm">Müştəri Instagram-da yazır: <i>“Sabah saat neçədə boşsunuz?”</i> Siz işin ortasında cavab verə bilmirsiniz. Cavab gələnə qədər o, başqa salona yazılır.</p>
+
+  <div class="grid2" style="margin-top:8mm">
+    <div class="card bad">
+      <h3>Bu gün necə işləyir</h3>
+      <ul>
+        <li>Növbələr WhatsApp-da, Instagram-da, telefonda və dəftərdə — hamısı ayrı-ayrı</li>
+        <li>Gecə yazan müştəriyə səhər cavab verilir, o artıq başqa yerə gedib</li>
+        <li>Eyni saat iki nəfərə verilir, və ya boş saat heç kimə satılmır</li>
+        <li>Müştəri unudur, gəlmir — usta boş oturur</li>
+        <li>Administrator gününün yarısını mesajlara cavab yazmağa sərf edir</li>
+        <li>Saxta və ya köhnə rəylər, yeni müştəri sizə necə inansın?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>yazılnow ilə</h3>
+      <ul>
+        <li>Bütün növbələr bir təqvimdə: onlayn, zəng və birbaşa gələnlər</li>
+        <li>Müştəri gecə saat 2-də də boş vaxtı görüb özü yazılır</li>
+        <li>Bir saat iki dəfə satılmır — sistem özü bağlayır</li>
+        <li>Müştəriyə avtomatik xatırlatma gedir</li>
+        <li>Siz ancaq yeni növbə bildirişini görürsünüz, yazışma yoxdur</li>
+        <li>Rəyi yalnız həqiqətən gəlmiş müştəri yaza bilər (QR kodla)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band" style="margin-top:9mm">
+    <p class="big-q" style="color:#fbf7f0">Gündə cəmi 1–2 müştəri cavab gözləmədən başqa yerə gedirsə, bu, ayda 30–60 itirilmiş müştəri deməkdir.</p>
+    <p style="margin:0">Bir kəsim 20–30 ₼-dırsa, bu, ayda yüzlərlə manat deməkdir. yazılnow-un aylıq qiyməti isə bir-iki kəsimin pulundan azdır.</p>
+  </div>
+  <div class="foot"><span>yazılnow · salonlar üçün təklif</span><span>2</span></div>
+</section>
+
+<!-- 3. How it works -->
+<section class="page">
+  <p class="kicker">Necə işləyir</p>
+  <h2>Üç addım. Texniki bilik lazım deyil.</h2>
+
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card"><span class="num">01</span><h3>Qeydiyyat</h3><p>yazilnow.az/app/panel saytında 15 dəqiqəyə qeydiyyatdan keçin: xidmətlər, qiymətlər, ustalar, iş saatları.</p></div>
+    <div class="card"><span class="num">02</span><h3>Linki paylaşın</h3><p>Sizin şəxsi bron linkinizi Instagram bio-ya, WhatsApp-a və Google xəritəyə qoyun.</p></div>
+    <div class="card"><span class="num">03</span><h3>Müştərilər yazılır</h3><p>Müştəri ustanı, xidməti və boş saatı seçir. Siz bildiriş alırsınız, növbə təqvimə düşür.</p></div>
+  </div>
+
+  <h3 style="margin-top:9mm">Sizin paneldə nələr var</h3>
+  <div class="grid2" style="margin-top:3mm">
+    <ul>
+      <li>Həftəlik təqvim — bütün ustaların növbələri bir baxışda</li>
+      <li>Zəngləri və birbaşa gələnləri əl ilə əlavə etmək</li>
+      <li>Hər usta üçün ayrı iş saatı və istirahət günü</li>
+      <li>Xidmətlər, qiymətlər, müddət</li>
+      <li>Foto qalereya və salonun loqosu</li>
+    </ul>
+    <ul>
+      <li>QR kodla real rəylər və rəylərə cavab</li>
+      <li>Statistika: nə qədər növbə, hansı usta, hansı kanal</li>
+      <li>İşçi kabineti: ustalar öz növbələrini görür, gəliş-gediş qeydi</li>
+      <li>Pro-da: 3 filial, menecerlər, depozit və gözləmə siyahısı</li>
+      <li>Hər şey Azərbaycan, rus və ingilis dillərində</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+    <div><h3>Müştəri üçün</h3><p style="margin:0">Həmişə pulsuz. Proqram yükləmək lazım deyil — link brauzerdə açılır. Salonda nağd və ya kartla ödəyir, onlayn ödəniş tələb olunmur.</p></div>
+    <div><h3>Pulunuz sizdə qalır</h3><p style="margin:0">Biz müştərinin ödənişinə toxunmuruq və hər növbədən faiz almırıq. Siz yalnız sabit aylıq plan ödəyirsiniz.</p></div>
+  </div>
+  <div class="foot"><span>yazılnow · salonlar üçün təklif</span><span>3</span></div>
+</section>
+
+<!-- 4. Prices -->
+<section class="page">
+  <p class="kicker">Qiymətlər</p>
+  <h2>Sabit aylıq qiymət. Gizli ödəniş yoxdur.</h2>
+  <p>Usta sayına görə əlavə pul yoxdur, növbədən komissiya yoxdur. İlk 30 gün hər plan pulsuzdur, kart tələb olunmur.</p>
+
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card">
+      <h3>Fərdi</h3><p style="margin:0">Tək işləyən usta üçün</p>
+      <div class="price">10 ₼ <small>/ ay</small></div>
+      <ul>
+        <li>Onlayn bron, təqvim və xatırlatmalar</li>
+        <li>Instagram bio üçün şəxsi bron linki</li>
+        <li>QR rəylər və foto qalereya</li>
+        <li>Salonda işləyən usta üçün də uyğundur</li>
+      </ul>
+    </div>
+    <div class="card rec">
+      <h3>Start <span class="badge">Tövsiyə</span></h3><p style="margin:0">Tək salon üçün</p>
+      <div class="price">29 ₼ <small>/ ay</small></div>
+      <ul>
+        <li><b>Limitsiz usta</b>, əlavə ödəniş yoxdur</li>
+        <li>Onlayn bron və təqvim</li>
+        <li>Bron linki: ustalar, saatlar, boş vaxtlar</li>
+        <li>Müştərilərə xatırlatmalar</li>
+        <li>Xəritədə yer, QR rəylər, foto qalereya</li>
+        <li>Statistika və işçi kabineti</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pro</h3><p style="margin:0">Böyüyən salonlar üçün</p>
+      <div class="price">49 ₼ <small>/ ay</small></div>
+      <ul>
+        <li>Start-dakı hər şey</li>
+        <li><b>3 filial daxil</b> (hər əlavə +15 ₼)</li>
+        <li>Bir link: müştəri filialı seçir</li>
+        <li>Filial menecerləri</li>
+        <li>Depozit və gəlməmə qorunması</li>
+        <li>Gözləmə siyahısı, prioritet dəstək</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band" style="margin-top:8mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm">
+    <div><b style="font-size:14pt;color:#fbf7f0">30 gün pulsuz</b><p style="margin:1mm 0 0">Kart lazım deyil. Bəyənməsəniz, heç nə etməyin — avtomatik ödəniş yoxdur.</p></div>
+    <div><b style="font-size:14pt;color:#fbf7f0">İllik = 10 ay</b><p style="margin:1mm 0 0">İllik ödəyəndə 2 ay hədiyyə: Start 290 ₼/il, Pro 490 ₼/il.</p></div>
+    <div><b style="font-size:14pt;color:#fbf7f0">İstənilən vaxt</b><p style="margin:1mm 0 0">Planı paneldən dəyişin və ya dayandırın. Müqavilə, öhdəlik yoxdur.</p></div>
+  </div>
+  <div class="foot"><span>yazılnow · salonlar üçün təklif</span><span>4</span></div>
+</section>
+
+<!-- 5. Comparison -->
+<section class="page">
+  <p class="kicker">Müqayisə</p>
+  <h2>Eyni iş, daha az pul.</h2>
+  <p>10 ustalı bir salon başqa sistemlərdə ayda nə qədər ödəyir. Bir çoxu hər usta üçün ayrıca pul alır — komanda böyüdükcə hesab da böyüyür. yazılnow-da qiymət sabitdir.</p>
+
+  <div class="bars" style="margin-top:6mm">
+    <div class="bar"><span>Booksy</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">≈357 ₼</span></div>
+    <div class="bar"><span>Fresha</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">≈254 ₼</span></div>
+    <div class="bar"><span>Altegio</span><div class="track"><div class="fill" style="width:32%"></div></div><span class="v">≈115 ₼</span></div>
+    <div class="bar"><span>Arnica</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="v">≈88 ₼</span></div>
+    <div class="bar"><span>Rezneed</span><div class="track"><div class="fill" style="width:19%"></div></div><span class="v">≈69 ₼</span></div>
+    <div class="bar"><span>DIKIDI</span><div class="track"><div class="fill" style="width:9%"></div></div><span class="v">≈32 ₼</span></div>
+    <div class="bar us"><span><b>yazılnow Start</b></span><div class="track"><div class="fill" style="width:8.1%"></div></div><span class="v" style="color:var(--bur)">29 ₼</span></div>
+  </div>
+
+  <table style="margin-top:6mm">
+    <tr><th>Sistem</th><th>10 usta, ayda</th><th>Necə hesablanır</th></tr>
+    <tr><td>Booksy</td><td class="amt">≈357 ₼</td><td>$29.99 + hər əlavə usta üçün $20</td></tr>
+    <tr><td>Fresha</td><td class="amt">≈254 ₼</td><td>hər usta üçün $14.95 + yeni müştərilərdən faiz</td></tr>
+    <tr><td>Altegio</td><td class="amt">≈115 ₼</td><td>10 işçiyə qədər, €179.97 / 3 ay</td></tr>
+    <tr><td>Arnica</td><td class="amt">≈88 ₼</td><td>12 450 ₽ / 3 ay</td></tr>
+    <tr><td>Rezneed</td><td class="amt">≈69 ₼</td><td>Premium plan, illik ödənişlə</td></tr>
+    <tr><td>DIKIDI</td><td class="amt">≈32 ₼</td><td>PRO plan</td></tr>
+    <tr class="us"><td><b>yazılnow Start</b></td><td class="amt">29 ₼</td><td><b>limitsiz usta, 0% komissiya, 30 gün pulsuz</b></td></tr>
+    <tr class="us"><td><b>yazılnow Pro</b></td><td class="amt">49 ₼</td><td><b>3 filial, depozit, menecerlər daxil</b></td></tr>
+  </table>
+  <p class="src">Mənbə: şirkətlərin rəsmi saytlarındakı qiymətlər, noyabr 2026. Valyuta: $1 = 1,70 ₼, €1 = 1,95 ₼, 1 ₽ = 0,021 ₼. Qiymətlər təxminidir və şirkətlər tərəfindən dəyişdirilə bilər; bölgə, endirim və əlavə xidmətlərdən asılı olaraq fərqlənə bilər.</p>
+  <div class="foot"><span>yazılnow · salonlar üçün təklif</span><span>5</span></div>
+</section>
+
+<!-- 6. Why us + start -->
+<section class="page">
+  <p class="kicker">Niyə yazılnow</p>
+  <h2>Bakı üçün qurulub. Yerli komanda, yerli dəstək.</h2>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div class="card"><span class="num">01</span><h3>Usta sayına görə ödəniş yoxdur</h3><p style="margin:0">Komanda böyüyür, qiymət yox. Bütün planlara limitsiz usta daxildir.</p></div>
+    <div class="card"><span class="num">02</span><h3>Növbədən komissiya yoxdur</h3><p style="margin:0">10 növbə də olsa, 1000 növbə də olsa — eyni sabit qiymət.</p></div>
+    <div class="card"><span class="num">03</span><h3>Yalnız real rəylər</h3><p style="margin:0">Rəyi yalnız salonda olmuş müştəri yaza bilər: tətbiqdəki növbədən sonra və ya ustanın göstərdiyi birdəfəlik QR kodla.</p></div>
+    <div class="card"><span class="num">04</span><h3>Yerli dəstək, sizin dilinizdə</h3><p style="margin:0">Biz Bakıdayıq. Qoşulmağa kömək edirik, suallara Azərbaycan və rus dilində cavab veririk.</p></div>
+  </div>
+
+  <div class="band" style="margin-top:9mm">
+    <p class="kicker" style="color:#e9b9c2">Başlamaq üçün</p>
+    <div class="steps">
+      <div class="step"><b class="n">1</b><p style="margin:0;color:#fbf7f0;font-size:11pt"><b>yazilnow.az/app/panel</b> açın və “Salonu qeydiyyatdan keçir” düyməsinə basın</p></div>
+      <div class="step"><b class="n">2</b><p style="margin:0;color:#fbf7f0;font-size:11pt">Planı seçin (Start tövsiyə olunur), məlumatlarınızı yazın — 15 dəqiqə</p></div>
+      <div class="step"><b class="n">3</b><p style="margin:0;color:#fbf7f0;font-size:11pt">Xidmət və ustaları əlavə edin, bron linkini Instagram bio-ya qoyun</p></div>
+    </div>
+    <p style="margin:4mm 0 0;font-size:11pt;color:#fbf7f0"><b>30 gün pulsuz.</b> Kart lazım deyil. İstəsəniz, qeydiyyatı sizin əvəzinizə biz edək — sadəcə bu mesaja cavab yazın.</p>
+  </div>
+
+  <div style="margin-top:9mm;display:flex;gap:10mm;align-items:center">
+    <a class="cta" href="https://yazilnow.az/app/panel">yazilnow.az/app/panel</a>
+    <div style="font-size:10pt;color:var(--soft);line-height:1.6">Qiymətlər: <b style="color:var(--ink)">yazilnow.az/pricing</b><br />Dəstək: <b style="color:var(--ink)">support@yazilnow.az</b></div>
+  </div>
+  <div class="foot"><span>yazılnow · salonlar üçün təklif</span><span>6</span></div>
+</section>
+
+</body>
+</html>
