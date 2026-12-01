@@ -40,3 +40,9 @@ Same take, tighter: no search or map shots. About 2.5 words a second fits each w
 | 0:16–0:21 | Booking | Usta, vaxt, təsdiq: dörd toxunuşla növbə hazırdır. |
 | 0:21–0:24 | Confirmed, "Növbələr" | Bütün növbələriniz bir yerdə. |
 | 0:24–0:27 | End card | yazılnow. Ustanı tap, vaxtını tut. |
+
+# Short vertical cut (9:16, 27 s)
+
+Video: `out/yazilnow-ios-explainer-30s.mp4`, 1080×1920, 27 s, no sound.
+Render: `npx remotion render ExplainerShort out/yazilnow-ios-explainer-30s.mp4`.
+Same cuts and timings as the horizontal cut above, so the same voiceover script fits it.
