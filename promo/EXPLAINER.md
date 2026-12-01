@@ -1,6 +1,6 @@
 # iOS explainer: voiceover script
 
-Video: `out/yazilnow-ios-explainer.mp4`, 9:16, 52 s, no sound. Render: `npx remotion render Explainer out/yazilnow-ios-explainer.mp4`.
+Video: `out/yazilnow-ios-explainer.mp4`, 9:16, 52 s, no sound (re-rendered with the code screen under its caption). Render: `npx remotion render Explainer out/yazilnow-ios-explainer.mp4`.
 Recording: `APP_DIR=<web export built with EXPO_PUBLIC_APP_LOOK=1> node scripts/record-explainer.js <outDir> client`.
 
 The script below fits the cuts. Each line is short enough to say calmly in its window
@@ -9,8 +9,8 @@ The script below fits the cuts. Each line is short enough to say calmly in its w
 | Time | On screen | Voiceover (AZ) |
 |---|---|---|
 | 0:00–0:06 | Launch animation | yazılnow artıq App Store-da. Gəlin, necə işlədiyinə baxaq. |
-| 0:06–0:13 | Create account, e-mail code | Əvvəlcə bir dəqiqəyə hesab yaradın: ad, nömrə və e-poçt. Gələn kodu yazın, hazırdır. |
-| 0:13–0:18 | Home screen | Ana səhifədə Bakının salonları, bərbərxanaları və bu gün boş olan vaxtlar. |
+| 0:06–0:12 | Create account, e-mail code | Əvvəlcə bir dəqiqəyə hesab yaradın: ad, nömrə və e-poçt. Gələn kodu yazın, hazırdır. |
+| 0:12–0:18 | Home screen | Ana səhifədə Bakının salonları, bərbərxanaları və bu gün boş olan vaxtlar. |
 | 0:18–0:22 | Search | İstədiyiniz xidməti, salonu və ya ustanı axtarın. |
 | 0:22–0:28 | Find a free time | "Boş vaxt tap" ilə xidmət, gün və saatı seçin: bütün şəhərdə uyğun vaxtlar çıxır. |
 | 0:28–0:31 | Map | Xəritədə yaxınlığınızdakı salonları görün. |
