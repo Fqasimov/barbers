@@ -7,7 +7,9 @@ import { cubicBezier, Easing } from 'react-native-reanimated';
  * headlines); phones keep the app's own look. Everything below that differs is
  * keyed off this one flag.
  */
-export const isSite = Platform.OS === 'web';
+// The browser build looks like the website and keeps to the salon side. Promo recordings build the
+// web export with EXPO_PUBLIC_APP_LOOK=1 to show the phone app exactly as it looks on iOS.
+export const isSite = Platform.OS === 'web' && process.env.EXPO_PUBLIC_APP_LOOK !== '1';
 
 /**
  * Usta design tokens, v2.

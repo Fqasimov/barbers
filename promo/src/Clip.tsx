@@ -17,6 +17,7 @@ import find2 from "../public/rec/find2.json";
 import home2 from "../public/rec/home2.json";
 import map2 from "../public/rec/map2.json";
 import owner from "../public/rec/owner.json";
+import client from "../public/rec/client.json";
 import salon2 from "../public/rec/salon2.json";
 import { PT } from "./Phone";
 import { clamp } from "./theme";
@@ -27,7 +28,7 @@ export type Segment = { from: number; to: number; kind: "typing" | "scroll" };
 type Take = { frames: number; events: Touch[]; segments?: Segment[] };
 
 /** Frame-accurate recordings of the real app (see promo/README.md for how they're made). */
-export const takes = { home, find, salon, book, map, compare, past, review, business, signup, trial, home2, find2, salon2, book2, map2, owner } as Record<string, Take>;
+export const takes = { home, find, salon, book, map, compare, past, review, business, signup, trial, home2, find2, salon2, book2, map2, owner, client } as Record<string, Take>;
 export type TakeName = keyof typeof takes;
 
 /** Frame of the n-th tap in a take — for cutting right after a navigation tap. */

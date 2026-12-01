@@ -10,7 +10,9 @@ const path = require('path');
 const OUT = process.argv[2];
 const ONLY = process.argv.slice(3);
 if (!OUT) throw new Error('usage: node <script> <outDir> [take ...]');
-const BASE = 'http://localhost:8081';
+// APP_DIR=<web export folder>: serve that build directly (no dev server); else the Expo dev server.
+const APP_DIR = process.env.APP_DIR;
+const BASE = APP_DIR ? 'https://app.local' : 'http://localhost:8081';
 const FPS = 30;
 const W = 390;
 const H = 844; // iPhone 15 points; the promo draws the status bar and home indicator over the insets
@@ -24,11 +26,20 @@ async function clip(browser, name, route, script, { seed, launch = false } = {})
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({
+    ignoreHTTPSErrors: true,
     viewport: { width: W, height: H },
     deviceScaleFactor: 2,
     geolocation: { latitude: 40.3725, longitude: 49.8375 },
     permissions: ['geolocation'],
   });
+  if (APP_DIR) {
+    const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
+    await ctx.route(BASE + '/**', (r) => {
+      let f = path.join(APP_DIR, decodeURIComponent(new URL(r.request().url()).pathname));
+      if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(APP_DIR, 'index.html');
+      r.fulfill({ status: 200, contentType: types[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
+    });
+  }
   // Give the app real iPhone safe-area insets (react-native-safe-area-context reads them via getComputedStyle).
   await ctx.addInitScript(() => {
     const orig = window.getComputedStyle;
@@ -89,6 +100,8 @@ async function clip(browser, name, route, script, { seed, launch = false } = {})
   };
   const api = {
     p,
+    /** The number of frames captured so far (for cut points). */
+    frame: async () => n,
     hold: async (ms) => {
       for (let i = 0; i < Math.round((ms / 1000) * FPS); i++) await tick();
     },
