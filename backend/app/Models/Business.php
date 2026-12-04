@@ -250,8 +250,13 @@ class Business extends Model
     public function ensureSoloMaster(): void
     {
         if ($this->planId() !== 'ferdi') {
-            return;
+            // Any plan: services with nobody to book make an empty page. Until the salon adds its
+            // team, the owner is the one master, doing every service, on the salon's hours.
+            if ($this->masters()->exists() || ! $this->services()->exists()) {
+                return;
+            }
         }
+        $solo = $this->planId() === 'ferdi';
         $master = $this->masters()->first();
         if (! $master) {
             $owner = $this->account()->owner;
@@ -276,7 +281,8 @@ class Business extends Model
             'shift_end' => $open[0]['close'] ?? ($this->hours_close ?? '20:00'),
             'schedule' => array_map(fn ($h) => $h ? ['start' => $h['open'], 'end' => $h['close']] : null, $week),
         ])->save();
-        $master->services()->sync($this->services()->pluck('id')->all());
+        $ids = $this->services()->pluck('id')->all();
+        $solo ? $master->services()->sync($ids) : $master->services()->syncWithoutDetaching($ids);
     }
 
     /**
