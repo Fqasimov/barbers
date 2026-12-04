@@ -31,7 +31,7 @@
       <label class="field">First name<input name="first_name" value="{{ old('first_name') }}" maxlength="60" required></label>
       <label class="field">Last name<input name="last_name" value="{{ old('last_name') }}" maxlength="60" required></label>
       <label class="field">Email (their sign-in)<input type="email" name="email" value="{{ old('email') }}" maxlength="254" required autocomplete="off"></label>
-      <label class="field">Phone, +994…<input name="phone" value="{{ old('phone') }}" inputmode="tel" maxlength="20"></label>
+      <label class="field">Phone (055 123 45 67 or +994…)<input name="phone" value="{{ old('phone') }}" inputmode="tel" maxlength="20"></label>
       <label class="field">Password (optional: 8+ characters, letters and digits)<input type="password" name="password" maxlength="64" autocomplete="new-password"></label>
     </div>
   </section>
