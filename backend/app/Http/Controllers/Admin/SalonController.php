@@ -14,6 +14,7 @@ use App\Rules\V;
 use App\Support\AdminView;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -116,6 +117,9 @@ class SalonController extends Controller
             'last_name' => ['required', 'string', 'max:60'],
             'email' => ['required', ...V::email()],
             'phone' => ['nullable', 'string', 'regex:'.V::AZ_PHONE],
+            // Optional: the owner's first password (8+ characters, letters and digits). Empty: they set
+            // their own with "Şifrəni unutdum".
+            'password' => ['nullable', ...V::password()],
             // Fərdi is one person: no salon name, the owner's own name is used.
             'salon_name' => ['required_unless:plan,ferdi', 'nullable', 'string', 'min:2', 'max:120'],
             'categories' => ['required', 'array', 'min:1'],
@@ -156,8 +160,10 @@ class SalonController extends Controller
                 'role' => 'business',
                 'provider' => $existing?->provider ?? 'password',
                 'email_verified_at' => $existing?->email_verified_at ?? now(),
-                // Nobody knows it: the owner sets their own with "Forgot password".
-                'password' => $existing?->password ?? Str::random(48),
+                // Set by the admin, else nobody knows it: the owner sets their own with "Forgot password".
+                'password' => filled($data['password'] ?? null)
+                    ? $data['password']
+                    : ($existing?->password ?? Str::random(48)),
             ])->save();
 
             $salon = new Business;
@@ -186,7 +192,7 @@ class SalonController extends Controller
                 'started_at' => $now,
             ] + ($data['billing'] === 'trial'
                 ? ['status' => Subscription::TRIALING, 'trial_ends_at' => $now->copy()->addDays((int) $data['trial_days'])]
-                : ['status' => Subscription::ACTIVE, 'current_period_end' => \Illuminate\Support\Carbon::parse($data['paid_until'])->endOfDay()]))->save();
+                : ['status' => Subscription::ACTIVE, 'current_period_end' => Carbon::parse($data['paid_until'])->endOfDay()]))->save();
 
             if (! empty($data['approve'])) {
                 $salon->approve();
@@ -198,8 +204,9 @@ class SalonController extends Controller
 
         AdminAction::record($request, 'salon.create', $salon, "Registered {$salon->name} ({$data['plan']}, ".($data['billing'] === 'trial' ? "{$data['trial_days']}-day trial" : "paid until {$data['paid_until']}").") for {$data['email']}");
 
-        return redirect()->route('admin.salons.show', $salon->id)->with('status',
-            "{$salon->name} is registered. The owner signs in with {$data['email']}: on first sign-in they tap \"Şifrəni unutdum\" to set a password.");
+        return redirect()->route('admin.salons.show', $salon->id)->with('status', filled($data['password'] ?? null)
+            ? "{$salon->name} is registered. The owner signs in with {$data['email']} and the password you set; they can change it later."
+            : "{$salon->name} is registered. The owner signs in with {$data['email']}: on first sign-in they tap \"Şifrəni unutdum\" to set a password.");
     }
 
     /** A sign-up that won't be approved: kept out of search for good (Reinstate undoes it). */

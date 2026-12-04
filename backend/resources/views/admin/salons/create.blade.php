@@ -2,7 +2,7 @@
 @section('title', 'Add salon')
 @section('content')
 <a class="crumb" href="{{ route('admin.salons') }}">← Salons</a>
-<div class="head"><div><h1>Add salon</h1><p>Register a salon yourself: first the plan, then the owner and the salon. The owner sets their own password with "Şifrəni unutdum" on first sign-in.</p></div></div>
+<div class="head"><div><h1>Add salon</h1><p>Register a salon yourself: first the plan, then the owner and the salon. Set the owner's password here, or leave it empty and they set their own with "Şifrəni unutdum" on first sign-in.</p></div></div>
 
 <form method="post" action="{{ route('admin.salons.store') }}" class="stack">
   @csrf
@@ -32,6 +32,7 @@
       <label class="field">Last name<input name="last_name" value="{{ old('last_name') }}" maxlength="60" required></label>
       <label class="field">Email (their sign-in)<input type="email" name="email" value="{{ old('email') }}" maxlength="254" required autocomplete="off"></label>
       <label class="field">Phone, +994…<input name="phone" value="{{ old('phone') }}" inputmode="tel" maxlength="20"></label>
+      <label class="field">Password (optional: 8+ characters, letters and digits)<input type="password" name="password" maxlength="64" autocomplete="new-password"></label>
     </div>
   </section>
 
