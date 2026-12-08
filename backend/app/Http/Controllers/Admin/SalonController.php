@@ -105,12 +105,23 @@ class SalonController extends Controller
         ]);
     }
 
+    /** Accept 055 226 40 76, 55 226 40 76, 994552264076 or +994552264076: all become +994552264076. */
+    private static function azPhone(string $raw): string
+    {
+        $d = preg_replace('/\D/', '', $raw);
+        if ($d === '') return '';
+        if (str_starts_with($d, '994')) return '+'.$d;
+        if (strlen($d) === 10 && $d[0] === '0') return '+994'.substr($d, 1);
+        if (strlen($d) === 9) return '+994'.$d;
+        return '+'.$d;
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $request->merge([
             'email' => mb_strtolower(trim((string) $request->input('email'))),
             'slug' => mb_strtolower(trim((string) $request->input('slug'))),
-            'phone' => preg_replace('/[^\d+]/', '', (string) $request->input('phone')),
+            'phone' => self::azPhone((string) $request->input('phone')),
         ]);
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:60'],

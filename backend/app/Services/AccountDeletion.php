@@ -71,6 +71,7 @@ class AccountDeletion
             DB::table('one_time_codes')->where('email', $user->email)->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
             $user->tokens()->delete();
+            $user->deviceLogins()->delete();
             $user->pushTokens()->delete();
             $user->delete();
         });

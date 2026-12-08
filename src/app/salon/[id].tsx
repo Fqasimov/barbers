@@ -48,6 +48,7 @@ import { fromPrice } from '@/data/salons';
 import type { Master, Salon } from '@/data/types';
 import { useOrigin } from '@/hooks/useOrigin';
 import { useDistribution, useLiveRating, useSalon, useSalonReviews } from '@/hooks/useSalon';
+import { requireSignIn } from '@/auth/flow';
 import { useI18n } from '@/i18n';
 import { bookExternally, booksInApp, callSalon, messageSalon, openDirections, shareSalon } from '@/lib/actions';
 import { catalogueApi } from '@/api/catalogue';
@@ -130,6 +131,7 @@ function SalonDetail({ salon }: { salon: Salon }) {
         });
 
   const onCompare = () => {
+    if (!requireSignIn('signInToCompare', i18n.t('signInToCompare'))) return;
     const ok = toggleCompare(salon.id);
     if (!ok) toast(i18n.t('compareLimit'), 'info');
     else if (!comparing) toast(i18n.t('compareAdded'));
@@ -261,7 +263,7 @@ function SalonDetail({ salon }: { salon: Salon }) {
           active={saved}
           activeColor={c.accent}
           haptic="light"
-          onPress={() => toggleFavorite(salon.id)}
+          onPress={() => requireSignIn('signInToSave', i18n.t('signInToSave')) && toggleFavorite(salon.id)}
         />
       </View>
 
@@ -405,7 +407,7 @@ function Masters({ salon, onPick }: { salon: Salon; onPick: (m: Master) => void 
                 active={following}
                 activeColor={c.ink}
                 size={40}
-                onPress={() => toggleFollow(m.id)}
+                onPress={() => requireSignIn('signInToFollow', i18n.t('signInToFollow')) && toggleFollow(m.id)}
               />
             </View>
             <View style={[styles.masterBottom, { borderColor: c.line }]}>

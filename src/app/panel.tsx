@@ -11,6 +11,7 @@ import { LangSwitch } from '@/components/ui/LangSwitch';
 import { Reveal } from '@/components/ui/Reveal';
 import { Text } from '@/components/ui/Text';
 import { Wordmark } from '@/components/ui/Wordmark';
+import { RememberedCard } from '@/components/auth/RememberedCard';
 import { useI18n } from '@/i18n';
 import { SITE_URL } from '@/lib/links';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -96,6 +97,7 @@ export default function Panel() {
           </Reveal>
 
           <Reveal index={3} style={{ gap: 12 }}>
+            <RememberedCard role="business" />
             {knownDevice ? (
               <>
                 <Button label={i18n.t('panelEnter')} icon={LogIn} onPress={() => router.push('/auth/sign-in')} />

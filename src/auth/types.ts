@@ -204,6 +204,7 @@ export type AuthErrorCode =
   | 'master_limit'
   | 'too_many_masters'
   | 'invalid_credentials'
+  | 'device_login_invalid'
   | 'email_taken'
   | 'not_verified'
   | 'otp_invalid'
@@ -265,6 +266,11 @@ export interface AuthApi {
   /** `period`: the billing picked on the plans screen, the default for the first payment. */
   startTrial(token: string, plan: PlanId, period?: 'month' | 'year'): Promise<Business>;
   logout(token: string): Promise<void>;
+  /** "Continue as …": a key this device keeps to sign in again without a password. */
+  issueDeviceKey(token: string): Promise<string>;
+  /** Signs in with the device's key; returns the session and the key's replacement. */
+  deviceLogin(deviceKey: string): Promise<Session & { deviceKey: string }>;
+  forgetDevice(deviceKey: string): Promise<void>;
   /** Permanently deletes the account (App Store rule 5.1.1(v)). Password accounts confirm with the password. */
   deleteAccount(token: string, password?: string): Promise<void>;
   registerPushToken(token: string, pushToken: string, platform: 'ios' | 'android'): Promise<void>;

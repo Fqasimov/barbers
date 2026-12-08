@@ -19,6 +19,7 @@ import { liveRating, openState, rankForMap } from '@/data/ranking';
 import { useSalonLookup } from '@/data/catalogue';
 import type { Salon } from '@/data/types';
 import { useOrigin } from '@/hooks/useOrigin';
+import { requireSignIn } from '@/auth/flow';
 import { useI18n } from '@/i18n';
 import { distanceKm } from '@/lib/geo';
 import { atMinutes, fmtClock, minutesOfDay } from '@/lib/time';
@@ -269,6 +270,7 @@ export default function CompareScreen() {
                 item={item}
                 last={i === suggestions.length - 1}
                 onPress={() => {
+                  if (!requireSignIn('signInToCompare', i18n.t('signInToCompare'))) return;
                   if (!toggleCompare(item.salon.id)) toast(i18n.t('compareLimit'), 'info');
                 }}
                 right={

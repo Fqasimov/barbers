@@ -282,6 +282,7 @@ class AuthController extends Controller
             $user->save();
             // A new password signs out every other device.
             $user->tokens()->delete();
+            $user->deviceLogins()->delete(); // a new password forgets remembered devices
 
             return $user;
         });

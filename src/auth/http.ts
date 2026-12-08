@@ -22,6 +22,11 @@ export function createHttpApi(): AuthApi {
     startTrial: (token, plan, period = 'month') =>
       request<Business>('POST', '/business/subscription/trial', { body: { plan, period }, token }),
     logout: (token) => request<void>('POST', '/auth/logout', { token }),
+    issueDeviceKey: async (token) =>
+      (await request<{ deviceKey: string }>('POST', '/me/device-login', { token })).deviceKey,
+    deviceLogin: (deviceKey) =>
+      request<Session & { deviceKey: string }>('POST', '/auth/device-login', { body: { deviceKey } }),
+    forgetDevice: (deviceKey) => request<void>('DELETE', '/auth/device-login', { body: { deviceKey } }),
     deleteAccount: (token, password) => request<void>('DELETE', '/me', { body: password ? { password } : {}, token }),
     registerPushToken: (token, pushToken, platform) =>
       request<void>('POST', '/me/push-tokens', { body: { token: pushToken, platform }, token }),

@@ -25,6 +25,7 @@ import { rankForMap, topRated } from '@/data/ranking';
 import { useSalonLookup } from '@/data/catalogue';
 import type { Booking, CategoryId, Master, Salon } from '@/data/types';
 import { useOrigin } from '@/hooks/useOrigin';
+import { requireSignIn } from '@/auth/flow';
 import { useI18n } from '@/i18n';
 import { firstName } from '@/lib/format';
 import { dayOfMonth, fmtClock, minutesOfDay } from '@/lib/time';
@@ -362,7 +363,7 @@ function MasterCard({ master, salon }: { master: Master; salon: Salon }) {
         <RatingInline rating={master.rating} size="sm" />
       </PressableScale>
       <PressableScale
-        onPress={() => toggleFollow(master.id)}
+        onPress={() => requireSignIn('signInToFollow', i18n.t('signInToFollow')) && toggleFollow(master.id)}
         haptic="selection"
         accessibilityRole="button"
         accessibilityState={{ selected: following }}

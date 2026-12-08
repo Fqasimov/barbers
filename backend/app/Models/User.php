@@ -54,6 +54,11 @@ class User extends Authenticatable
         return $this->hasMany(Booking::class);
     }
 
+    public function deviceLogins(): HasMany
+    {
+        return $this->hasMany(DeviceLogin::class);
+    }
+
     public function pushTokens(): HasMany
     {
         return $this->hasMany(PushToken::class);

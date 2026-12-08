@@ -54,6 +54,7 @@ class UserController extends Controller
     {
         $user = User::query()->findOrFail($id);
         $n = $user->tokens()->delete();
+        $user->deviceLogins()->delete();
         $user->pushTokens()->delete();
         AdminAction::record($request, 'user.sign_out', $user, "Signed {$user->email} out of {$n} session(s)");
 

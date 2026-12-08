@@ -99,6 +99,8 @@ function Booking({ salon, params }: { salon: Salon; params: Params }) {
   const [now] = useState(() => new Date());
 
   const lockedMaster = salon.masters.find((m) => m.id === params.master);
+  // One master (Fərdi, or a salon of one): nothing to choose, go straight to the free times.
+  const fixedMaster = lockedMaster ?? (salon.masters.length === 1 ? salon.masters[0] : undefined);
   const initialServices = (params.services?.split(',') ?? []).filter((id) => salon.services.some((s) => s.id === id));
 
   // A deep link from search can carry an exact slot; honour it only if it is still free.
@@ -115,7 +117,7 @@ function Booking({ salon, params }: { salon: Salon; params: Params }) {
       return { step: 'time' as Step, dayIndex: null, slot: null, stale: true };
     }
     return {
-      step: (initialServices.length ? (lockedMaster ? 'time' : 'master') : 'services') as Step,
+      step: (initialServices.length ? (fixedMaster ? 'time' : 'master') : 'services') as Step,
       dayIndex: null,
       slot: null,
     };
@@ -123,7 +125,7 @@ function Booking({ salon, params }: { salon: Salon; params: Params }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [services, setServices] = useState<string[]>(initialServices);
-  const [masterId, setMasterId] = useState<string | 'any' | null>(lockedMaster?.id ?? null);
+  const [masterId, setMasterId] = useState<string | 'any' | null>(fixedMaster?.id ?? null);
   const [step, setStep] = useState<Step>(initial.step);
   const [dir, setDir] = useState<1 | -1>(1);
   const [dayIndex, setDayIndex] = useState<number | null>(initial.dayIndex);
@@ -167,7 +169,10 @@ function Booking({ salon, params }: { salon: Salon; params: Params }) {
         setMasterId(null);
       setSlot(null);
       setDayIndex(null);
-      go(lockedMaster && eligible.some((m) => m.id === lockedMaster.id) ? 'time' : 'master');
+      if (fixedMaster && eligible.some((m) => m.id === fixedMaster.id)) {
+        setMasterId(fixedMaster.id);
+        go('time');
+      } else go('master');
     } else if (step === 'master') go('time');
     else if (step === 'time') go('confirm');
     else void confirm();
@@ -175,7 +180,7 @@ function Booking({ salon, params }: { salon: Salon; params: Params }) {
 
   const back = () => {
     if (step === 'services') return goBack();
-    if (step === 'time' && lockedMaster && masterId === lockedMaster.id) return go('services');
+    if (step === 'time' && fixedMaster && masterId === fixedMaster.id) return go('services');
     go(STEPS[STEPS.indexOf(step) - 1]);
   };
 

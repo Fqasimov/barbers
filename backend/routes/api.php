@@ -29,6 +29,8 @@ use Illuminate\Support\Facades\Route;
 
 // Accounts (rate-limited per IP and per email)
 Route::middleware('throttle:auth')->group(function () {
+    Route::post('auth/device-login', [\App\Http\Controllers\DeviceLoginController::class, 'login']);
+    Route::delete('auth/device-login', [\App\Http\Controllers\DeviceLoginController::class, 'forget']);
     Route::post('auth/register', [AuthController::class, 'register']);
     Route::post('business/register', [AuthController::class, 'registerBusiness']);
     Route::post('auth/email/verify', [AuthController::class, 'verifyEmail']);
@@ -76,6 +78,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('me/push-tokens', [MeController::class, 'storePushToken']);
     Route::delete('me/push-tokens', [MeController::class, 'destroyPushToken']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
+    Route::post('me/device-login', [\App\Http\Controllers\DeviceLoginController::class, 'store']);
 
     Route::get('bookings', [BookingController::class, 'index']);
     Route::post('bookings', [BookingController::class, 'store'])->middleware('throttle:bookings');

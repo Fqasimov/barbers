@@ -7,6 +7,7 @@ import type { StringKey } from '@/i18n/strings';
 import { useStore } from '@/store/useStore';
 
 import { AuthError, type Session } from './types';
+import { rememberAccount } from './remembered';
 import { missingProfile, useSession } from './useSession';
 
 /** Routes that belong to the sign-in / sign-up flow and close together when it finishes. */
@@ -121,8 +122,10 @@ export function useFinishSignIn() {
   const exit = useExitAuthFlow();
   const setSession = useSession((s) => s.setSession);
   return useCallback(
-    (session: Session) => {
+    (session: Session, opts?: { remembered?: boolean }) => {
       setSession(session);
+      // Remember this account on this device for "Continue as …" (a device sign-in already has its key).
+      if (!opts?.remembered) void rememberAccount(session);
       // Reviews show this name; keep it in step with the account.
       const { firstName, lastName } = session.user;
       if (firstName) {
@@ -149,6 +152,7 @@ export function useFinishSignIn() {
 export function requireSignIn(reason: StringKey, message: string): boolean {
   if (useSession.getState().session) return true;
   toast(message, 'info');
-  router.push({ pathname: '/auth/sign-in', params: { reason } });
+  // The customer's door: "Continue as …" if this device remembers them, else sign up or sign in.
+  router.push({ pathname: '/auth/customer', params: { reason } });
   return false;
 }
