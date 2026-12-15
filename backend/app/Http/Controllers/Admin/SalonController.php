@@ -15,6 +15,7 @@ use App\Support\AdminView;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -233,6 +234,23 @@ class SalonController extends Controller
         AdminAction::record($request, 'salon.reject', $salon, "Rejected {$salon->name}: {$reason}");
 
         return back()->with('status', "{$salon->name} is rejected: not in search and takes no bookings. Reinstate undoes it.");
+    }
+
+    /**
+     * Opens the owner's salon panel in this browser, to add services or fix the salon for them. A
+     * one-time code (2 minutes) travels in the URL fragment, which never reaches a server log; the
+     * app trades it for a session. Logged in Activity.
+     */
+    public function openPanel(Request $request, string $id): RedirectResponse
+    {
+        $salon = Business::query()->findOrFail($id);
+        $owner = $salon->account()->owner;
+        abort_unless($owner, 404);
+        $code = Str::random(64);
+        Cache::put('admin-handoff:'.hash('sha256', $code), $owner->id, now()->addMinutes(2));
+        AdminAction::record($request, 'salon.open_panel', $salon, "Opened the panel of {$salon->name} as {$owner->email}");
+
+        return redirect()->away(rtrim((string) config('usta.app_web_url'), '/').'/auth/handoff#'.$code);
     }
 
     public function extend(Request $request, string $id): RedirectResponse

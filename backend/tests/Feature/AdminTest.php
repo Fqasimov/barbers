@@ -44,6 +44,7 @@ class AdminTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
         $this->get('/admin/salons')->assertRedirect('/admin/login');
         $this->post('/admin/salons/x/approve')->assertRedirect('/admin/login');
+        $this->post('/admin/salons/x/open-panel')->assertRedirect('/admin/login');
 
         // An app user's session or token is not an admin session.
         $user = User::factory()->create();
@@ -190,6 +191,21 @@ class AdminTest extends TestCase
         $user = User::factory()->create(['email' => 'gone@example.com']);
         $this->get('/admin/users')->assertOk()->assertSee('Delete…');
         $this->get("/admin/users/{$user->id}?delete=1")->assertOk()->assertSee('id="delete"', false)->assertSee(' open', false);
+    }
+
+    public function test_admin_opens_a_salon_panel_with_a_one_time_code(): void
+    {
+        $this->signIn();
+        $salon = $this->makeSalon(['name' => 'Leyla Salon']);
+        $to = $this->post("/admin/salons/{$salon->id}/open-panel")->assertRedirect()->headers->get('Location');
+        $this->assertStringContainsString('/auth/handoff#', $to);
+        $code = substr($to, strpos($to, '#') + 1);
+
+        $res = $this->postJson('/api/auth/handoff', ['code' => $code])->assertOk();
+        $this->assertSame($salon->owner->email, $res->json('user.email'));
+        // Once only, and nobody without the admin panel can make one.
+        $this->postJson('/api/auth/handoff', ['code' => $code])->assertStatus(401);
+        $this->postJson('/api/auth/handoff', ['code' => str_repeat('a', 64)])->assertStatus(401);
     }
 
     public function test_approve_suspend_and_reinstate_a_salon(): void

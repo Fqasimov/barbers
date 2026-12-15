@@ -26,6 +26,7 @@ export function createHttpApi(): AuthApi {
       (await request<{ deviceKey: string }>('POST', '/me/device-login', { token })).deviceKey,
     deviceLogin: (deviceKey) =>
       request<Session & { deviceKey: string }>('POST', '/auth/device-login', { body: { deviceKey } }),
+    handoff: (code) => request<Session>('POST', '/auth/handoff', { body: { code } }),
     forgetDevice: (deviceKey) => request<void>('DELETE', '/auth/device-login', { body: { deviceKey } }),
     deleteAccount: (token, password) => request<void>('DELETE', '/me', { body: password ? { password } : {}, token }),
     registerPushToken: (token, pushToken, platform) =>

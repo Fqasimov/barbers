@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Route;
 // Accounts (rate-limited per IP and per email)
 Route::middleware('throttle:auth')->group(function () {
     Route::post('auth/device-login', [\App\Http\Controllers\DeviceLoginController::class, 'login']);
+    Route::post('auth/handoff', [\App\Http\Controllers\DeviceLoginController::class, 'handoff']);
     Route::delete('auth/device-login', [\App\Http\Controllers\DeviceLoginController::class, 'forget']);
     Route::post('auth/register', [AuthController::class, 'register']);
     Route::post('business/register', [AuthController::class, 'registerBusiness']);

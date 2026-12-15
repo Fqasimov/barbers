@@ -40,6 +40,19 @@ class DeviceLoginController extends Controller
         return response()->json($this->sessions->open($user, $request) + ['device_key' => $next]);
     }
 
+    /** POST /auth/handoff {code}: the one-time code from admin "Open salon panel" → the owner's session. */
+    public function handoff(Request $request): JsonResponse
+    {
+        $data = $request->validate(['code' => ['required', 'string', 'size:64']]);
+        $userId = \Illuminate\Support\Facades\Cache::pull('admin-handoff:'.hash('sha256', $data['code']));
+        $user = $userId ? \App\Models\User::query()->find($userId) : null;
+        if (! $user) {
+            throw new ApiException(401, 'handoff_invalid', 'This link has expired. Open the panel from admin again.');
+        }
+
+        return response()->json($this->sessions->open($user, $request));
+    }
+
     /** DELETE /auth/device-login {device_key}: forget this account on this device. */
     public function forget(Request $request): Response
     {

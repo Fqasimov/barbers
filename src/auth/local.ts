@@ -606,6 +606,10 @@ export const localApi: AuthApi = {
     return key;
   },
 
+  async handoff() {
+    throw new AuthError('session_expired');
+  },
+
   async deviceLogin(deviceKey) {
     await pause();
     const db = await load();

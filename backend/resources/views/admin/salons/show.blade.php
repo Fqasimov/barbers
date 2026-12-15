@@ -103,6 +103,11 @@
         @if ($upcoming)<p class="small soft mt-10">{{ $upcoming }} upcoming visit{{ $upcoming > 1 ? 's' : '' }}. Suspending keeps them.</p>@endif
       </div>
       @unless ($salon->trashed())
+        <form class="action-form" method="post" action="{{ route('admin.salons.open_panel', $salon->id) }}" target="_blank">
+          @csrf
+          <p class="small soft">Sign in to this salon's panel in a new tab, as its owner: add services, masters, hours. Logged in Activity. Sign out there when done.</p>
+          <button class="btn btn-ink" type="submit">Open salon panel</button>
+        </form>
         @if ($salon->status !== 'live')
           <form class="action-form" method="post" action="{{ route('admin.salons.approve', $salon->id) }}">
             @csrf

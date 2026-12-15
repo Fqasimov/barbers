@@ -271,6 +271,8 @@ export interface AuthApi {
   /** Signs in with the device's key; returns the session and the key's replacement. */
   deviceLogin(deviceKey: string): Promise<Session & { deviceKey: string }>;
   forgetDevice(deviceKey: string): Promise<void>;
+  /** Admin "Open salon panel": trades the one-time code for the owner's session. */
+  handoff(code: string): Promise<Session>;
   /** Permanently deletes the account (App Store rule 5.1.1(v)). Password accounts confirm with the password. */
   deleteAccount(token: string, password?: string): Promise<void>;
   registerPushToken(token: string, pushToken: string, platform: 'ios' | 'android'): Promise<void>;
