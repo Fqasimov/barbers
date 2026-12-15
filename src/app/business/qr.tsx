@@ -60,7 +60,7 @@ export default function ReviewQr() {
           </View>
           {until ? (
             <Text variant="caption" tone="soft" align="center">
-              {i18n.t('qrExpires', { time: `${i18n.fullDate(until)} ${until.toTimeString().slice(0, 5)}` })}
+              {i18n.t('qrExpires', { time: `${i18n.dayMonth(until)} ${until.toTimeString().slice(0, 5)}` })}
             </Text>
           ) : null}
           <Button label={i18n.t('qrNew')} icon={RefreshCw} variant="secondary" loading={loading} onPress={reload} />

@@ -30,13 +30,17 @@ import { gutter, radius, shadow } from '@/theme/tokens';
 const GAP = 10;
 // The salon row, then WhatsApp and Book underneath.
 const CARD_H = 158;
+// The cards sit at a fixed height over the map; their text grows with iOS Text Size up to this,
+// and the card grows with it, so nothing spills past the card's edge.
+const CARD_TEXT_MAX = 1.3;
 
 export default function MapScreen() {
   const { c } = useTheme();
   const i18n = useI18n();
   const insets = useSafeAreaInsets();
   const tabInset = useTabBarInset();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const cardH = Math.round(CARD_H + (Math.min(Math.max(fontScale, 1), CARD_TEXT_MAX) - 1) * 100);
   const { origin, source, request, status } = useOrigin();
   const localReviews = useLocalReviews();
 
@@ -75,7 +79,7 @@ export default function MapScreen() {
     if (index >= 0) listRef.current?.scrollToOffset({ offset: index * snap, animated: true });
   };
 
-  const bottomOverlay = tabInset + CARD_H - 4;
+  const bottomOverlay = tabInset + cardH - 4;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -146,7 +150,7 @@ export default function MapScreen() {
         </View>
       ) : null}
 
-      <View style={[styles.rail, { bottom: tabInset - 12 }]}>
+      <View style={[styles.rail, { height: cardH + 16, bottom: tabInset - 12 }]}>
         {items.length ? (
           <FlatList
             ref={listRef}
@@ -157,6 +161,7 @@ export default function MapScreen() {
               <MapCard
                 item={item}
                 width={cardW}
+                height={cardH}
                 best={index === 0 && sort === 'best'}
                 active={item.salon.id === activeId}
               />
@@ -175,7 +180,7 @@ export default function MapScreen() {
         ) : (
           <Animated.View
             entering={FadeIn.duration(180)}
-            style={[styles.empty, { backgroundColor: c.surface, marginHorizontal: gutter }, shadow(c, 2)]}
+            style={[styles.empty, { height: cardH, backgroundColor: c.surface, marginHorizontal: gutter }, shadow(c, 2)]}
           >
             <SearchX size={22} color={c.inkSoft} strokeWidth={2} />
             <View style={{ flex: 1 }}>
@@ -203,11 +208,13 @@ export default function MapScreen() {
 const MapCard = memo(function MapCard({
   item,
   width,
+  height,
   best,
   active,
 }: {
   item: RankedSalon;
   width: number;
+  height: number;
   best: boolean;
   active: boolean;
 }) {
@@ -221,7 +228,7 @@ const MapCard = memo(function MapCard({
     <View
       style={[
         styles.card,
-        { width, backgroundColor: c.surface, borderColor: active ? c.ink : 'transparent' },
+        { width, height, backgroundColor: c.surface, borderColor: active ? c.ink : 'transparent' },
         shadow(c, 2),
       ]}
     >
@@ -234,25 +241,30 @@ const MapCard = memo(function MapCard({
         <SalonPhoto salon={salon} width={72} height={72} radius={radius.md} />
         <View style={{ flex: 1, gap: 2 }}>
           {best ? (
-            <Text variant="micro" tone="accent">
+            <Text variant="micro" tone="accent" numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_MAX}>
               {i18n.t('bestPick')}
             </Text>
           ) : (
-            <Text variant="caption" tone="muted" numberOfLines={1}>
+            <Text variant="caption" tone="muted" numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_MAX}>
               {i18n.tx(salon.kind)} · {salon.district}
             </Text>
           )}
-          <Text variant="headline" numberOfLines={1}>
+          <Text variant="headline" numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_MAX}>
             {salon.name}
           </Text>
           <View style={styles.meta}>
             <RatingInline rating={live.rating} size="sm" />
-            <Text variant="caption" tone="soft">
+            <Text variant="caption" tone="soft" numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_MAX} style={{ flexShrink: 1 }}>
               · {i18n.distance(distance)}
               {fromPrice(salon) !== null ? ` · ${i18n.fromPrice(fromPrice(salon)!)}` : ''}
             </Text>
           </View>
-          <Text variant="caption" style={{ color: open.open ? c.success : c.inkMuted }}>
+          <Text
+            variant="caption"
+            numberOfLines={1}
+            maxFontSizeMultiplier={CARD_TEXT_MAX}
+            style={{ color: open.open ? c.success : c.inkMuted }}
+          >
             {i18n.t(open.kind, { time: open.time ?? '' })}
           </Text>
         </View>
@@ -294,9 +306,8 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: radius.pill,
   },
-  rail: { position: 'absolute', left: 0, right: 0, height: CARD_H + 16 },
+  rail: { position: 'absolute', left: 0, right: 0 },
   card: {
-    height: CARD_H,
     padding: 12,
     gap: 10,
     borderRadius: radius.lg,
@@ -305,5 +316,5 @@ const styles = StyleSheet.create({
   cardMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   actions: { flexDirection: 'row', gap: 8 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
-  empty: { height: CARD_H, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: radius.lg },
+  empty: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: radius.lg },
 });

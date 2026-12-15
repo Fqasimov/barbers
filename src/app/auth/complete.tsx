@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { authApi, type Gender } from '@/auth';
 import { authErrorKey, useExitAuthFlow } from '@/auth/flow';
 import { useForm } from '@/auth/useForm';
-import { useSession } from '@/auth/useSession';
+import { missingProfile, useSession } from '@/auth/useSession';
 import {
   checkBirthDate,
   checkName,
@@ -36,6 +36,8 @@ export default function CompleteProfile() {
   const setUser = useSession((s) => s.setUser);
   const user = session?.user;
   const isCustomer = user?.role !== 'business';
+  // Opened from Profile with everything filled in: it's an edit, not a first-time step.
+  const [editing] = useState(() => !!user && !missingProfile(user));
   const form = useForm(
     {
       firstName: user?.firstName ?? '',
@@ -73,7 +75,7 @@ export default function CompleteProfile() {
       });
       setUser(updated);
       useStore.getState().setName(`${updated.firstName} ${updated.lastName[0] ?? ''}.`);
-      toast(i18n.t('welcomeUser', { name: updated.firstName }));
+      toast(editing ? i18n.t('savedToast') : i18n.t('welcomeUser', { name: updated.firstName }));
       exit(updated.role === 'business' ? '/business' : undefined);
     } catch (e) {
       setFormError(authErrorKey(e));
@@ -84,8 +86,8 @@ export default function CompleteProfile() {
 
   return (
     <AuthLayout
-      title={i18n.t('completeTitle')}
-      subtitle={i18n.t('completeSub')}
+      title={i18n.t(editing ? 'editProfile' : 'completeTitle')}
+      subtitle={i18n.t(editing ? 'editProfileSub' : 'completeSub')}
       footer={<Button label={i18n.t('saveProfile')} onPress={submit} loading={busy} />}
     >
       <View style={styles.pair}>

@@ -35,7 +35,8 @@ export function Wordmark({
       accessibilityRole="link"
       accessibilityLabel="yazılnow"
       hitSlop={6}
-      style={({ hovered }: { hovered?: boolean }) => ({ opacity: hovered ? 0.75 : 1, alignSelf: 'flex-start' })}
+      // `hovered` is react-native-web's extra on the pressable state.
+      style={(state) => ({ opacity: (state as { hovered?: boolean }).hovered ? 0.75 : 1, alignSelf: 'flex-start' })}
     >
       {art}
     </Pressable>

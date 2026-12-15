@@ -145,11 +145,11 @@ export function DashboardCalendar({ token, business }: { token: string | null; b
           const isToday = d.getTime() === today.getTime();
           return (
             <View key={dayKey(d)} style={styles.dayHead}>
-              <Text variant="micro" tone={isToday ? 'danger' : 'soft'}>
+              <Text variant="micro" tone={isToday ? 'danger' : 'soft'} numberOfLines={1} maxFontSizeMultiplier={1}>
                 {i18n.weekdayShort(d)}
               </Text>
               <View style={[styles.dateDot, isToday && { backgroundColor: c.danger }]}>
-                <Text variant="bodyStrong" style={{ color: isToday ? '#fff' : c.ink }}>
+                <Text variant="bodyStrong" maxFontSizeMultiplier={1} style={{ color: isToday ? '#fff' : c.ink }}>
                   {dayOfMonth(d)}
                 </Text>
               </View>
@@ -171,7 +171,14 @@ export function DashboardCalendar({ token, business }: { token: string | null; b
           <View style={{ width: GUTTER }}>
             {hours.map((h) =>
               h === h0 ? null : (
-                <Text key={h} variant="micro" tone="muted" style={[styles.hourLabel, { top: (h - h0) * HOUR - 7 }]}>
+                <Text
+                  key={h}
+                  variant="micro"
+                  tone="muted"
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1}
+                  style={[styles.hourLabel, { top: (h - h0) * HOUR - 7 }]}
+                >
                   {`${String(h).padStart(2, '0')}:00`}
                 </Text>
               ),
@@ -224,13 +231,14 @@ export function DashboardCalendar({ token, business }: { token: string | null; b
                         { height: h, backgroundColor: block || gone ? c.sunken : c.bg, borderLeftColor: bar },
                       ]}
                     >
-                      <Text variant="micro" numberOfLines={1} style={{ opacity: gone ? 0.55 : 1 }}>
+                      <Text variant="micro" numberOfLines={1} maxFontSizeMultiplier={1} style={{ opacity: gone ? 0.55 : 1 }}>
                         {fmtClock(s)}
                       </Text>
                       {h > 30 ? (
                         <Text
                           variant="micro"
                           numberOfLines={h > 60 ? 3 : 1}
+                          maxFontSizeMultiplier={1}
                           style={{
                             fontWeight: '600',
                             textDecorationLine: gone ? 'line-through' : 'none',

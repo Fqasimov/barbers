@@ -81,9 +81,10 @@ export function WeekEditor({
             style={[styles.row, i < 6 && { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line }]}
           >
             <View style={styles.head}>
-              <Text variant="bodyStrong" style={{ flex: 1 }}>
+              <Text variant="bodyStrong" numberOfLines={1} style={styles.day}>
                 {i18n.weekdayLong(dateOf(dow))}
               </Text>
+              <View style={{ flex: 1 }} />
               {day ? (
                 <PressableScale
                   onPress={() => copyToAll(dow)}
@@ -92,8 +93,8 @@ export function WeekEditor({
                   accessibilityLabel={i18n.t('weekCopyAll')}
                   style={styles.copy}
                 >
-                  <Copy size={14} color={c.inkSoft} />
-                  <Text variant="caption" tone="soft">
+                  <Copy size={14} color={c.inkSoft} style={{ flexShrink: 0 }} />
+                  <Text variant="caption" tone="soft" numberOfLines={1} style={{ flexShrink: 1 }}>
                     {i18n.t('weekCopyAll')}
                   </Text>
                 </PressableScale>
@@ -102,6 +103,7 @@ export function WeekEditor({
                 size="sm"
                 label={day ? onLabel : offLabel}
                 selected={!!day}
+                style={{ flexShrink: 0 }}
                 onPress={() => set(dow, day ? null : { ...fallback })}
                 accessibilityLabel={`${i18n.weekdayLong(dateOf(dow))}: ${day ? onLabel : offLabel}`}
               />
@@ -136,6 +138,8 @@ export function WeekEditor({
 const styles = StyleSheet.create({
   row: { paddingVertical: 12, gap: 10 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  copy: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  // Long day names (Понедельник) and big text: the copy link gives way first; the day and the on/off chip stay whole.
+  day: { flexShrink: 0, maxWidth: '55%' },
+  copy: { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 },
   pair: { flexDirection: 'row', gap: 12 },
 });

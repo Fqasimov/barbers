@@ -79,7 +79,7 @@ export const strings = {
   tabMasters: L('Ustalar', 'Мастера', 'Masters'),
   tabReviews: L('Rəylər', 'Отзывы', 'Reviews'),
   tabAbout: L('Haqqında', 'О салоне', 'About'),
-  call: L('Zəng', 'Позвонить', 'Call'),
+  call: L('Zəng', 'Звонок', 'Call'),
   directions: L('Marşrut', 'Маршрут', 'Directions'),
   share: L('Paylaş', 'Поделиться', 'Share'),
   compare: L('Müqayisə', 'Сравнить', 'Compare'),
@@ -620,6 +620,12 @@ export const strings = {
   savePassword: L('Şifrəni saxla', 'Сохранить пароль', 'Save password'),
   passwordChanged: L('Şifrə dəyişdirildi', 'Пароль изменён', 'Password changed'),
   completeTitle: L('Profilinizi tamamlayın', 'Заполните профиль', 'Finish your profile'),
+  editProfile: L('Profili dəyiş', 'Изменить профиль', 'Edit profile'),
+  editProfileSub: L(
+    'Adınızı, nömrənizi və digər məlumatları yeniləyin.',
+    'Обновите имя, номер и другие данные.',
+    'Update your name, number and other details.',
+  ),
   completeSub: L(
     'Salon növbə ilə bağlı sizinlə əlaqə saxlaya bilsin.',
     'Чтобы салон мог связаться с вами по записи.',
@@ -1555,7 +1561,12 @@ export const strings = {
     'Приглашение отправлено. Войдя с этим e-mail, человек увидит панель.',
     'Invited. Signing in with this email opens the salon panel.',
   ),
-  teamEmpty: L('Hələ menecer yoxdur.', 'Менеджеров пока нет.', 'No managers yet.'),
+  teamEmpty: L('Hələ heç kim dəvət olunmayıb', 'Пока никого не пригласили', 'No one invited yet'),
+  teamEmptyBody: L(
+    'Aşağıda rolu seçin və ustanın və ya menecerin e-poçtunu yazın.',
+    'Выберите роль ниже и введите e-mail мастера или менеджера.',
+    'Pick a role below and enter the master’s or manager’s email.',
+  ),
 
   waitlistTitle: L('Gözləmə siyahısı', 'Лист ожидания', 'Waitlist'),
   waitlistEmpty: L('Hazırda heç kim gözləmir.', 'Сейчас никто не ждёт.', 'Nobody is waiting right now.'),

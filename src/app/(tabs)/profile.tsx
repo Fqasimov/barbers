@@ -16,7 +16,7 @@ import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { authApi } from '@/auth';
-import { useSession } from '@/auth/useSession';
+import { missingProfile, useSession } from '@/auth/useSession';
 import { formatPhone, isoToDisplay } from '@/auth/validation';
 import { SalonPhoto } from '@/components/SalonPhoto';
 import { StatusScrim } from '@/components/StatusScrim';
@@ -398,7 +398,7 @@ function AccountCard() {
       </View>
       <View style={styles.accountActions}>
         <Button
-          label={i18n.t('completeTitle')}
+          label={i18n.t(missingProfile(u) ? 'completeTitle' : 'editProfile')}
           icon={PencilLine}
           size="sm"
           variant="secondary"

@@ -128,6 +128,7 @@ export function makeI18n(locale: Locale, couture = false) {
     weekdayLong: (d: Date) => cal.weekdayLong(locale, d),
     monthShort: (d: Date) => cal.monthShort(locale, d),
     fullDate: (d: Date) => cal.fullDate(locale, d),
+    dayMonth: (d: Date) => cal.dayMonth(locale, d),
     shortDate: (d: Date) => cal.shortDate(locale, d),
   };
 }

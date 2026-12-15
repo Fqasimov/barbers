@@ -28,7 +28,7 @@ export function Chip({ label, selected, onPress, icon: Icon, size = 'md', style,
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ selected: !!selected }}
       hitSlop={size === 'sm' ? 6 : 4}
-      style={style}
+      style={[styles.press, style]}
     >
       <Animated.View
         style={[
@@ -46,6 +46,7 @@ export function Chip({ label, selected, onPress, icon: Icon, size = 'md', style,
         {Icon ? <Icon size={15} color={fg} strokeWidth={2} /> : null}
         <Animated.Text
           maxFontSizeMultiplier={1.4}
+          numberOfLines={1}
           style={[
             styles.label,
             size === 'sm' && styles.smallLabel,
@@ -65,7 +66,10 @@ export function Chip({ label, selected, onPress, icon: Icon, size = 'md', style,
 }
 
 const styles = StyleSheet.create({
+  // A long label (a service name) shrinks to the row's width and ends in an ellipsis instead of running off screen.
+  press: { maxWidth: '100%' },
   chip: {
+    maxWidth: '100%',
     height: 38,
     paddingHorizontal: 15,
     borderRadius: radius.pill,
@@ -75,6 +79,6 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   small: { height: 32, paddingHorizontal: 12 },
-  label: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 18 },
+  label: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 18, flexShrink: 1 },
   smallLabel: { fontSize: 13 },
 });

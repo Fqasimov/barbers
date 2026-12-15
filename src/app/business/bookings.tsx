@@ -200,7 +200,7 @@ function TimeOffCard({
   const sameDayEnd = end.getTime() - startOfDay(start).getTime() <= 86_400_000;
   const range = sameDayEnd
     ? `${fmtClock(minutesOfDay(start))}–${end.getTime() === addDays(startOfDay(start), 1).getTime() ? '24:00' : fmtClock(minutesOfDay(end))}`
-    : `${i18n.relativeDay(start)} ${fmtClock(minutesOfDay(start))} · ${i18n.t('bkUntil', { date: i18n.fullDate(new Date(end.getTime() - 1)) })}`;
+    : `${i18n.relativeDay(start)} ${fmtClock(minutesOfDay(start))} · ${i18n.t('bkUntil', { date: i18n.dayMonth(new Date(end.getTime() - 1)) })}`;
   return (
     <View style={[styles.block, { borderColor: c.lineStrong, backgroundColor: c.sunken }]}>
       <View style={styles.head}>

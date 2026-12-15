@@ -135,8 +135,9 @@ export default function BusinessDashboard() {
     ? Math.min(1, (now - new Date(sub.startedAt).getTime()) / (ends!.getTime() - new Date(sub.startedAt).getTime()))
     : 0;
   // A date in another year says which year ("18 noyabr 2036").
+  // Billing dates sit inside sentences ("paid until …", "оплачено до …"): no weekday, which can't decline there.
   const withYear = (d: Date) =>
-    d.getFullYear() === new Date(now).getFullYear() ? i18n.fullDate(d) : `${i18n.fullDate(d)} ${d.getFullYear()}`;
+    d.getFullYear() === new Date(now).getFullYear() ? i18n.dayMonth(d) : `${i18n.dayMonth(d)} ${d.getFullYear()}`;
   const period = sub?.billingPeriod ?? 'month';
   const price = plan ? i18n.price(prices[plan.id][period]) : '';
   const per = i18n.t(period === 'year' ? 'perYear' : 'perMonth');
@@ -233,7 +234,7 @@ export default function BusinessDashboard() {
                   <View style={[styles.fill, { width: `${Math.round(used * 100)}%`, backgroundColor: c.onPrimary }]} />
                 </View>
                 <Text variant="caption" style={{ color: c.onPrimary, opacity: 0.75 }}>
-                  {i18n.t('trialEnds', { date: i18n.fullDate(ends!) })}
+                  {i18n.t('trialEnds', { date: i18n.dayMonth(ends!) })}
                   {canBuyInApp ? ` · ${i18n.t('thenPrice', { price, per })}` : ''}
                 </Text>
                 {endingSoon ? (
@@ -258,7 +259,7 @@ export default function BusinessDashboard() {
                 </Text>
                 <Text variant="caption" style={{ color: c.onPrimary, opacity: 0.75 }}>
                   {sub.status === 'past_due'
-                    ? i18n.t('paymentDueBody', { date: i18n.fullDate(graceEnds!) })
+                    ? i18n.t('paymentDueBody', { date: i18n.dayMonth(graceEnds!) })
                     : i18n.t('planExpiredBody')}
                 </Text>
               </>

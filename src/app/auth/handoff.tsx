@@ -16,13 +16,17 @@ import { useTheme } from '@/theme/ThemeProvider';
 export default function Handoff() {
   const { c } = useTheme();
   const setSession = useSession((s) => s.setSession);
-  const [failed, setFailed] = useState(false);
+  // The code is read once, on the first render; the address bar is cleaned right after.
+  const [code] = useState(() =>
+    Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '',
+  );
+  const [failed, setFailed] = useState(code.length !== 64);
 
   useEffect(() => {
-    if (Platform.OS !== 'web' || typeof window === 'undefined') return setFailed(true);
-    const code = window.location.hash.replace(/^#/, '');
-    window.history.replaceState(null, '', window.location.pathname);
-    if (code.length !== 64) return setFailed(true);
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    if (code.length !== 64) return;
     authApi
       .handoff(code)
       .then((session) => {
@@ -30,7 +34,7 @@ export default function Handoff() {
         router.replace('/business');
       })
       .catch(() => setFailed(true));
-  }, [setSession]);
+  }, [code, setSession]);
 
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, backgroundColor: c.bg }}>

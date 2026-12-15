@@ -72,7 +72,7 @@ export default function Team() {
           {i18n.t('teamSub')}
         </Text>
         {data && !data.length ? (
-          <EmptyState icon={UserCog} title={i18n.t('teamEmpty')} body={i18n.t('teamSub')} />
+          <EmptyState icon={UserCog} title={i18n.t('teamEmpty')} body={i18n.t('teamEmptyBody')} />
         ) : null}
         {data?.length ? (
           <Card>

@@ -93,6 +93,11 @@ export const coutureStrings: Partial<Record<StringKey, Loc>> = {
     'На проверке. Шоурум появится в поиске в течение 1–2 рабочих дней.',
     'Under review. Your showroom appears in search within 1–2 working days.',
   ),
+  teamEmptyBody: L(
+    'Aşağıda rolu seçin və stilistin və ya menecerin e-poçtunu yazın.',
+    'Выберите роль ниже и введите e-mail стилиста или менеджера.',
+    'Pick a role below and enter the stylist’s or manager’s email.',
+  ),
   teamInvited: L(
     'Dəvət göndərildi. Bu e-poçtla daxil olanda paneli görəcək.',
     'Приглашение отправлено. Войдя с этим e-mail, человек увидит панель.',

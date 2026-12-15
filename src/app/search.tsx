@@ -51,6 +51,14 @@ export default function SearchScreen() {
   const [focused, setFocused] = useState(false);
   const localReviews = useLocalReviews();
   const salons = useVisibleSalons();
+  // Categories with somewhere to go: an empty one only led to an empty list.
+  const browsable = useMemo(
+    () =>
+      categories
+        .map((cat) => ({ cat, count: salons.filter((s) => s.categories.includes(cat.id)).length }))
+        .filter((x) => x.count > 0),
+    [salons],
+  );
   const serviceCatalogue = useServiceCatalogue();
   const needle = fold(q.trim());
 
@@ -117,13 +125,13 @@ export default function SearchScreen() {
             <Text variant="headline" style={styles.section}>
               {i18n.t('browse')}
             </Text>
-            {categories.map((cat, i) => {
+            {browsable.map(({ cat, count }, i) => {
               const Icon = categoryIcon[cat.id];
               return (
                 <Row
                   key={cat.id}
                   label={i18n.tx(cat.plural)}
-                  last={i === categories.length - 1}
+                  last={i === browsable.length - 1}
                   onPress={() => router.push({ pathname: '/top-rated', params: { category: cat.id } })}
                 >
                   <View style={[styles.icon, { backgroundColor: c.surface, borderColor: c.line }]}>
@@ -133,7 +141,7 @@ export default function SearchScreen() {
                     {i18n.tx(cat.plural)}
                   </Text>
                   <Text variant="caption" tone="muted">
-                    {salons.filter((s) => s.categories.includes(cat.id)).length}
+                    {count}
                   </Text>
                   <ChevronRight size={18} color={c.inkMuted} strokeWidth={2} />
                 </Row>

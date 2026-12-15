@@ -347,7 +347,7 @@ function Action({
       >
         <Icon size={20} color={active ? c.onPrimary : c.ink} strokeWidth={1.9} />
       </View>
-      <Text variant="captionStrong" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+      <Text variant="captionStrong" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
         {label}
       </Text>
     </PressableScale>
