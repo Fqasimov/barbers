@@ -26,6 +26,8 @@ function outerSizing(style: StyleProp<ViewStyle>): ViewStyle | undefined {
   if (!flat) return undefined;
   const out: Record<string, unknown> = {};
   for (const k of SIZING) if (flat[k] !== undefined) out[k] = flat[k];
+  // A fixed-height surface (a button) can never be squeezed shorter than itself.
+  if (typeof flat.height === 'number') out.minHeight = flat.height;
   return Object.keys(out).length ? (out as ViewStyle) : undefined;
 }
 
@@ -38,7 +40,7 @@ function innerStyle(style: StyleProp<ViewStyle>): StyleProp<ViewStyle> {
   const flat = StyleSheet.flatten(style);
   if (!flat || typeof flat.flex !== 'number' || flat.flex <= 0) return style;
   const { flex, ...rest } = flat;
-  return { ...rest, flexGrow: flex, flexShrink: 1 };
+  return { ...rest, flexGrow: flex, flexShrink: typeof flat.height === 'number' ? 0 : 1 };
 }
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {

@@ -60,6 +60,13 @@ export default function SearchScreen() {
     [salons],
   );
   const serviceCatalogue = useServiceCatalogue();
+  // The usual favourites that someone offers, topped up with other real services (live, the
+  // catalogue is only what salons sell; a missing favourite used to crash the screen).
+  const popular = useMemo(() => {
+    const picks = POPULAR.map((key) => serviceCatalogue.find((s) => s.key === key)).filter((s) => !!s);
+    for (const s of serviceCatalogue) if (picks.length < POPULAR.length && !picks.includes(s)) picks.push(s);
+    return picks;
+  }, [serviceCatalogue]);
   const needle = fold(q.trim());
 
   const results = useMemo(() => {
@@ -113,15 +120,18 @@ export default function SearchScreen() {
       >
         {!results ? (
           <>
-            <Text variant="headline" style={styles.section}>
-              {i18n.t('popular')}
-            </Text>
-            <View style={styles.wrap}>
-              {POPULAR.map((key) => {
-                const sv = serviceCatalogue.find((s) => s.key === key)!;
-                return <Chip key={key} label={i18n.tx(sv.name)} onPress={() => setQ(i18n.tx(sv.name))} />;
-              })}
-            </View>
+            {popular.length ? (
+              <>
+                <Text variant="headline" style={styles.section}>
+                  {i18n.t('popular')}
+                </Text>
+                <View style={styles.wrap}>
+                  {popular.map((sv) => (
+                    <Chip key={sv.key} label={i18n.tx(sv.name)} onPress={() => setQ(i18n.tx(sv.name))} />
+                  ))}
+                </View>
+              </>
+            ) : null}
             <Text variant="headline" style={styles.section}>
               {i18n.t('browse')}
             </Text>

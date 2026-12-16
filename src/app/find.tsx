@@ -54,9 +54,14 @@ function Find({ serviceCatalogue }: { serviceCatalogue: ReturnType<typeof useSer
   const salons = useVisibleSalons();
   const [now] = useState(() => new Date());
 
-  const initialKey = serviceCatalogue.some((s) => s.key === params.service) ? params.service! : 'fade';
-  const [serviceKey, setServiceKey] = useState(initialKey);
-  const [category, setCategory] = useState<CategoryId>(serviceCatalogue.find((s) => s.key === initialKey)!.category);
+  // Live, the catalogue holds only what salons really offer: start on a service that exists.
+  const initial =
+    serviceCatalogue.find((s) => s.key === params.service) ??
+    serviceCatalogue.find((s) => s.key === 'fade') ??
+    serviceCatalogue[0];
+  const [serviceKey, setServiceKey] = useState(initial.key);
+  const [category, setCategory] = useState<CategoryId>(initial.category);
+  const offered = categories.filter((cat) => serviceCatalogue.some((s) => s.category === cat.id));
   const [dayOffset, setDayOffset] = useState(0);
   const [window, setWindow] = useState<TimeWindow>('any');
   const [prices, setPrices] = useState<PriceLevel[]>([]);
@@ -100,7 +105,7 @@ function Find({ serviceCatalogue }: { serviceCatalogue: ReturnType<typeof useSer
 
       <Label text={i18n.t('service')} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        {categories.map((cat) => (
+        {offered.map((cat) => (
           <Chip
             key={cat.id}
             size="sm"
@@ -109,7 +114,8 @@ function Find({ serviceCatalogue }: { serviceCatalogue: ReturnType<typeof useSer
             selected={category === cat.id}
             onPress={() => {
               setCategory(cat.id);
-              setServiceKey(serviceCatalogue.find((s) => s.category === cat.id)!.key);
+              const first = serviceCatalogue.find((s) => s.category === cat.id);
+              if (first) setServiceKey(first.key);
             }}
           />
         ))}
