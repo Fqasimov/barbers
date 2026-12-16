@@ -252,3 +252,15 @@ fieldset.cats legend { margin-bottom: 8px; }
 label.check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 500; }
 
 [hidden] { display: none !important; }
+
+/* Salon page: the location map. */
+.locmap { position: relative; height: 340px; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--sunken); cursor: grab; touch-action: none; user-select: none; }
+.locmap.grabbing { cursor: grabbing; }
+.locmap-tiles { position: absolute; inset: 0; }
+.locmap-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; pointer-events: none; }
+.locmap-pin { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -38px 0 0 -20px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.locmap-pin path { fill: var(--accent); stroke: #fff; stroke-width: 1.4; }
+.locmap-pin circle { fill: #fff; }
+.locmap-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.locmap-zoom .btn { width: 38px; min-height: 38px; padding: 0; font-size: 20px; }
+.locmap-credit { position: absolute; right: 0; bottom: 0; padding: 2px 6px; font-size: 11px; color: var(--soft); background: rgba(251, 247, 240, .85); border-top-left-radius: 6px; pointer-events: none; }

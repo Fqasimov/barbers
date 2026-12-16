@@ -110,10 +110,19 @@ class SalonController extends Controller
     private static function azPhone(string $raw): string
     {
         $d = preg_replace('/\D/', '', $raw);
-        if ($d === '') return '';
-        if (str_starts_with($d, '994')) return '+'.$d;
-        if (strlen($d) === 10 && $d[0] === '0') return '+994'.substr($d, 1);
-        if (strlen($d) === 9) return '+994'.$d;
+        if ($d === '') {
+            return '';
+        }
+        if (str_starts_with($d, '994')) {
+            return '+'.$d;
+        }
+        if (strlen($d) === 10 && $d[0] === '0') {
+            return '+994'.substr($d, 1);
+        }
+        if (strlen($d) === 9) {
+            return '+994'.$d;
+        }
+
         return '+'.$d;
     }
 
@@ -281,5 +290,27 @@ class SalonController extends Controller
         AdminAction::record($request, 'salon.plan', $salon, "Changed {$salon->name} from {$from} to {$data['plan']}", ['from' => $from, 'to' => $data['plan']]);
 
         return back()->with('status', 'Plan changed to '.ucfirst($data['plan']).'. The price changes from the next payment.');
+    }
+
+    /** Puts the salon on the map (the spot under the pin on its page), or takes it off. */
+    public function location(Request $request, string $id): RedirectResponse
+    {
+        $salon = Business::query()->findOrFail($id);
+        if ($request->boolean('clear')) {
+            $salon->forceFill(['latitude' => null, 'longitude' => null])->save();
+            AdminAction::record($request, 'salon.location', $salon, "Took {$salon->name} off the map", ['latitude' => null, 'longitude' => null]);
+
+            return back()->with('status', 'Location removed. The salon is off the map until a spot is set.');
+        }
+        $data = $request->validate([
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+        ]);
+        $lat = round((float) $data['latitude'], 6);
+        $lng = round((float) $data['longitude'], 6);
+        $salon->forceFill(['latitude' => $lat, 'longitude' => $lng])->save();
+        AdminAction::record($request, 'salon.location', $salon, "Set {$salon->name} on the map at {$lat}, {$lng}", ['latitude' => $lat, 'longitude' => $lng]);
+
+        return back()->with('status', 'Location saved. The salon shows on the map there.');
     }
 }

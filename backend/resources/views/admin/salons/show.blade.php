@@ -36,6 +36,35 @@
       </div>
     </section>
 
+    @php($located = $salon->latitude !== null && $salon->longitude !== null)
+    <section class="card">
+      <div class="card-head"><h2>Location on the map</h2>@if ($located)<span class="badge b-live">On the map</span>@else<span class="badge">Not on the map</span>@endif</div>
+      <form class="action-form" method="post" action="{{ route('admin.salons.location', $salon->id) }}">
+        @csrf
+        <p class="small soft">Drag the map until the pin sits on the salon's door. Zoom with the mouse wheel or + / −. Or paste coordinates or a full Google Maps link below.</p>
+        <div class="locmap" data-locmap data-lat="{{ $located ? $salon->latitude : '' }}" data-lng="{{ $located ? $salon->longitude : '' }}" role="application" aria-label="Map: drag to move the pin">
+          <div class="locmap-tiles" data-locmap-tiles></div>
+          <svg class="locmap-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div class="locmap-zoom"><button type="button" class="btn" data-locmap-zoom="1" aria-label="Zoom in">+</button><button type="button" class="btn" data-locmap-zoom="-1" aria-label="Zoom out">−</button></div>
+          <span class="locmap-credit">© OpenStreetMap</span>
+        </div>
+        <label class="field">Paste coordinates or a Google Maps link<input data-locmap-paste placeholder="40.3772, 49.8530" autocomplete="off"></label>
+        <input type="hidden" name="latitude" data-locmap-lat value="{{ $located ? $salon->latitude : '' }}">
+        <input type="hidden" name="longitude" data-locmap-lng value="{{ $located ? $salon->longitude : '' }}">
+        <div class="row">
+          <p class="small soft mono" data-locmap-readout>{{ $located ? round($salon->latitude, 6).', '.round($salon->longitude, 6) : 'No spot yet: move the map to choose one.' }}</p>
+          <button class="btn btn-ink" type="submit" data-locmap-save @disabled(! $located)>Save location</button>
+        </div>
+      </form>
+      @if ($located)
+        <form class="action-form" method="post" action="{{ route('admin.salons.location', $salon->id) }}" data-confirm="Take {{ $salon->name }} off the map?">
+          @csrf
+          <input type="hidden" name="clear" value="1">
+          <div class="row"><p class="small soft">Off the map, the salon still shows in search and lists.</p><button class="btn btn-danger-ghost" type="submit">Remove location</button></div>
+        </form>
+      @endif
+    </section>
+
     <section class="card">
       <div class="card-head"><h2>Services ({{ $salon->services->count() }})</h2></div>
       @if ($salon->services->isEmpty())<p class="empty">No services yet.</p>@else
