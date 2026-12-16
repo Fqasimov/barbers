@@ -63,6 +63,7 @@ export function rankForMap(args: {
   const ranked = salons
     .filter(
       (s) =>
+        s.located !== false &&
         (priceLevels.length === 0 || priceLevels.includes(s.priceLevel)) &&
         (!category || s.categories.includes(category)),
     )

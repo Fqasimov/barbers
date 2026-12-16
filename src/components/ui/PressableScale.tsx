@@ -29,6 +29,18 @@ function outerSizing(style: StyleProp<ViewStyle>): ViewStyle | undefined {
   return Object.keys(out).length ? (out as ViewStyle) : undefined;
 }
 
+/**
+ * The inner surface fills the outer hit area by growing from its own size. A plain `flex: 1`
+ * there means "start from 0": inside an outer box whose height comes from its content,
+ * iOS (Yoga) then lays the surface out 0 tall, so buttons and card rows collapsed.
+ */
+function innerStyle(style: StyleProp<ViewStyle>): StyleProp<ViewStyle> {
+  const flat = StyleSheet.flatten(style);
+  if (!flat || typeof flat.flex !== 'number' || flat.flex <= 0) return style;
+  const { flex, ...rest } = flat;
+  return { ...rest, flexGrow: flex, flexShrink: 1 };
+}
+
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -83,7 +95,7 @@ export function PressableScale({
             transitionDuration: duration.press,
             transitionTimingFunction: cssEase.out,
           },
-          style,
+          innerStyle(style),
         ]}
       >
         {children}

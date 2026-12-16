@@ -885,6 +885,7 @@ export const strings = {
   setupServices: L('Ən azı bir xidmət əlavə edin', 'Добавьте хотя бы одну услугу', 'Add at least one service'),
   setupMasters: L('Ən azı bir usta əlavə edin', 'Добавьте хотя бы одного мастера', 'Add at least one master'),
   setupPhotos: L('Şəkil əlavə edin', 'Добавьте фото', 'Add photos'),
+  setupLocation: L('Xəritədə yerinizi seçin', 'Отметьте место на карте', 'Pin your spot on the map'),
   bkTitle: L('Növbələr', 'Записи', 'Bookings'),
   bkToday: L('Bu gün: {n}', 'Сегодня: {n}', 'Today: {n}'),
   bkEmptyTitle: L('Bu gün növbə yoxdur', 'На этот день записей нет', 'No bookings this day'),
@@ -991,6 +992,11 @@ export const strings = {
 
   locationHint: L('Salonun xəritədəki yeri', 'Место салона на карте', "The salon's spot on the map"),
   locationSet: L('Xəritədə yer qeyd olundu', 'Место на карте отмечено', 'Map location set'),
+  locationPick: L(
+    'Xəritəni sürüşdürün ki, sancaq salonun girişinə düşsün.',
+    'Сдвиньте карту, чтобы метка встала на вход в салон.',
+    'Move the map until the pin sits on your door.',
+  ),
   locationDenied: L(
     'Məkana giriş yoxdur. Ayarlardan icazə verin.',
     'Нет доступа к геолокации. Разрешите его в Настройках.',

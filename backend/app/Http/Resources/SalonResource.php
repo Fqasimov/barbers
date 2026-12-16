@@ -36,6 +36,8 @@ class SalonResource extends JsonResource
             'address' => $this->address,
             'district' => $this->district,
             'coords' => $coords,
+            // No spot picked yet: the coords above are only the city centre, so the app keeps it off the map.
+            'located' => $this->latitude !== null && $this->longitude !== null,
             'price_level' => $this->price_level ?: Catalogue::priceLevel($this->services->pluck('price')->all()),
             'tone' => $this->tone ?: Catalogue::tone($this->id),
             'rating' => RatingService::score($this->resource),

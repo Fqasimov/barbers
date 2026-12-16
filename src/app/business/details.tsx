@@ -14,6 +14,7 @@ import { Choice } from '@/components/auth/Choice';
 import { FormField } from '@/components/auth/FormField';
 import { locFrom, useOwner } from '@/components/business/kit';
 import { PhotoField } from '@/components/business/PhotoField';
+import { LocationPicker } from '@/components/map/LocationPicker';
 import { toast } from '@/components/Toaster';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -167,16 +168,22 @@ export default function SalonDetails() {
         error={err('address')}
         autoComplete="street-address"
       />
-      <View style={[styles.locate, { backgroundColor: c.surface, borderColor: c.line }]}>
-        {coords ? (
-          <MapPinCheck size={18} color={c.success} strokeWidth={2} />
-        ) : (
-          <LocateFixed size={18} color={c.inkSoft} strokeWidth={2} />
-        )}
-        <Text variant="subhead" style={{ flex: 1 }}>
-          {coords ? i18n.t('locationSet') : i18n.t('locationHint')}
+      <View style={{ gap: 8 }}>
+        <Text variant="captionStrong" tone="soft">
+          {i18n.t('locationHint')}
         </Text>
-        <Button label={i18n.t('useMyLocation')} size="sm" variant="secondary" onPress={locate} loading={locating} />
+        <LocationPicker value={coords} onChange={setCoords} />
+        <View style={[styles.locate, { backgroundColor: c.surface, borderColor: c.line }]}>
+          {coords ? (
+            <MapPinCheck size={18} color={c.success} strokeWidth={2} />
+          ) : (
+            <LocateFixed size={18} color={c.inkSoft} strokeWidth={2} />
+          )}
+          <Text variant="caption" tone={coords ? 'ink' : 'soft'} style={{ flex: 1 }}>
+            {coords ? i18n.t('locationSet') : i18n.t('locationPick')}
+          </Text>
+          <Button label={i18n.t('useMyLocation')} size="sm" variant="secondary" onPress={locate} loading={locating} />
+        </View>
       </View>
       <FormField
         label={i18n.t('fPhone')}

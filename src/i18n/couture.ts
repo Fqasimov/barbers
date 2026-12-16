@@ -50,6 +50,12 @@ export const coutureStrings: Partial<Record<StringKey, Loc>> = {
     'Хотите адрес короче? Выберите адрес личной страницы в данных шоурума.',
     'Want a shorter link? Pick a personal page address in your showroom details.',
   ),
+  locationHint: L('Showroomun xəritədəki yeri', 'Место шоурума на карте', "The showroom's spot on the map"),
+  locationPick: L(
+    'Xəritəni sürüşdürün ki, sancaq showroomun girişinə düşsün.',
+    'Сдвиньте карту, чтобы метка встала на вход в шоурум.',
+    'Move the map until the pin sits on your door.',
+  ),
   mainSalon: L('Əsas showroom', 'Основной шоурум', 'Main showroom'),
   mstAdd: L('Stilist əlavə et', 'Добавить стилиста', 'Add a stylist'),
   mstDeleteTitle: L('Stilist silinsin?', 'Удалить стилиста?', 'Remove this stylist?'),

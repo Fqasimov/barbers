@@ -101,6 +101,8 @@ export default function BusinessDashboard() {
       ? [{ done: masters.length > 0, label: i18n.t('setupMasters'), to: '/business/masters' as const }]
       : []),
     { done: photos.length > 0, label: i18n.t('setupPhotos'), to: '/business/photos' as const },
+    // Without a spot, the salon can't be shown on the map.
+    { done: !!business.coords, label: i18n.t('setupLocation'), to: '/business/details' as const },
   ];
   const locations = business.locations ?? [];
   /** The cheapest plan of this business's market that has the tool (Couture Plus for a showroom's branches). */
