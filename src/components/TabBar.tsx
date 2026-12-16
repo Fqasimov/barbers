@@ -79,7 +79,12 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 <View style={[styles.badge, { backgroundColor: c.accent, borderColor: c.surface }]} />
               ) : null}
             </View>
-            <Text style={[styles.label, { color: fg, fontFamily: focused ? fonts.semibold : fonts.medium }]}>
+            <Text
+              // Like the system tab bar, the labels barely grow with iOS Text Size.
+              maxFontSizeMultiplier={1.2}
+              numberOfLines={1}
+              style={[styles.label, { color: fg, fontFamily: focused ? fonts.semibold : fonts.medium }]}
+            >
               {t(m.label)}
             </Text>
           </Pressable>

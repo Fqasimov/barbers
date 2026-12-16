@@ -84,6 +84,9 @@ export function SegmentedControl<T extends string>({ options, value, onChange, v
             <View style={[styles.segment, underline && styles.segmentUnderline]}>
               <Animated.Text
                 maxFontSizeMultiplier={1.3}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
                 style={[
                   styles.label,
                   {
@@ -118,7 +121,7 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   underline: { position: 'absolute', bottom: -StyleSheet.hairlineWidth, left: 0, height: 2 },
-  segment: { height: 36, alignItems: 'center', justifyContent: 'center' },
+  segment: { height: 36, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   segmentUnderline: { height: 44 },
   label: { fontFamily: fonts.semibold, fontSize: 14 },
 });

@@ -60,6 +60,8 @@ export const cal = {
   monthShort: (l: Locale, d: Date) => monthShort[l][monthIndex(d)],
   /** "Monday, 5 October" / "Bazar ertəsi, 5 oktyabr" / "Понедельник, 5 октября". */
   fullDate: (l: Locale, d: Date) => `${weekdayLong[l][weekday(d)]}, ${dayOfMonth(d)} ${monthLong[l][monthIndex(d)]}`,
+  /** "5 October" / "5 oktyabr" / "5 октября": a date inside a sentence, where a weekday wouldn't decline. */
+  dayMonth: (l: Locale, d: Date) => `${dayOfMonth(d)} ${monthLong[l][monthIndex(d)]}`,
   /** "Mon 5 Oct". */
   shortDate: (l: Locale, d: Date) => `${weekdayShort[l][weekday(d)]} ${dayOfMonth(d)} ${monthShort[l][monthIndex(d)]}`,
 };

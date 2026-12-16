@@ -131,7 +131,10 @@ export function Button({
           {Icon ? <Icon size={iconSize} color={palette.fg} strokeWidth={iconStroke} /> : null}
           <Text
             numberOfLines={1}
+            // The button has a fixed height: its label grows with iOS Text Size only this far.
+            maxFontSizeMultiplier={1.35}
             style={{
+              flexShrink: 1,
               color: palette.fg,
               fontFamily: fonts.semibold,
               fontSize: isSite ? (size === 'sm' ? 11.5 : 12.5) : size === 'sm' ? 13.5 : 15.5,
@@ -150,5 +153,5 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: { borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
 });

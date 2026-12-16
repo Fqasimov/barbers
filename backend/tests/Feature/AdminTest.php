@@ -283,6 +283,26 @@ class AdminTest extends TestCase
         $this->post("/admin/salons/{$none->id}/plan", ['plan' => 'pro'])->assertSessionHasErrors('plan');
     }
 
+    public function test_set_and_remove_a_salons_map_location(): void
+    {
+        $this->signIn();
+        $salon = $this->makeSalon();
+        $this->get("/admin/salons/{$salon->id}")->assertOk()->assertSee('Location on the map')->assertSee('Not on the map');
+
+        $this->post("/admin/salons/{$salon->id}/location", ['latitude' => 95, 'longitude' => 49.8])->assertSessionHasErrors('latitude');
+        $this->post("/admin/salons/{$salon->id}/location", ['latitude' => '40.3772001234', 'longitude' => '49.853'])->assertRedirect();
+        $salon->refresh();
+        $this->assertSame(40.3772, $salon->latitude);
+        $this->assertSame(49.853, $salon->longitude);
+        $this->assertDatabaseHas('admin_actions', ['action' => 'salon.location', 'summary' => 'Set Test Barbers on the map at 40.3772, 49.853']);
+        $this->get('/api/salons')->assertJsonFragment(['located' => true]);
+        $this->get("/admin/salons/{$salon->id}")->assertSee('On the map')->assertSee('Remove location');
+
+        $this->post("/admin/salons/{$salon->id}/location", ['clear' => '1'])->assertRedirect();
+        $this->assertNull($salon->fresh()->latitude);
+        $this->assertDatabaseHas('admin_actions', ['action' => 'salon.location', 'summary' => 'Took Test Barbers off the map']);
+    }
+
     public function test_reported_reviews_can_be_hidden_restored_or_dismissed(): void
     {
         $this->signIn();

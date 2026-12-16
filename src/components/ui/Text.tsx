@@ -1,4 +1,4 @@
-import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
+import { Text as RNText, StyleSheet, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, isSite, type Palette } from '@/theme/tokens';
@@ -74,6 +74,13 @@ export function Text({ variant = 'body', tone = 'ink', align, style, ...rest }: 
   // takes the website's label style (Geist Mono, muted) everywhere at once.
   const asLabel = isSite && variant === 'captionStrong' && tone === 'soft';
   const shown: TextVariant = asLabel ? 'overline' : variant;
+  // A bigger fontSize with the variant's line height: iOS clips the glyphs to the line (only
+  // the bottom half of big initials showed). Give it a line that fits unless one was set.
+  const own = StyleSheet.flatten(style);
+  const fit =
+    own?.fontSize && own.lineHeight === undefined && own.fontSize > (variants[shown].lineHeight ?? 0) * 0.85
+      ? { lineHeight: Math.round(own.fontSize * 1.2) }
+      : null;
   return (
     <RNText
       maxFontSizeMultiplier={maxScale[shown] ?? 1.6}
@@ -82,6 +89,7 @@ export function Text({ variant = 'body', tone = 'ink', align, style, ...rest }: 
         variants[shown],
         { color: toneColor(c, asLabel ? 'muted' : tone), textAlign: align },
         style,
+        fit,
       ]}
     />
   );

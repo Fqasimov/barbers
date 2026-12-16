@@ -260,12 +260,14 @@ export function Stat({ label, value, detail }: { label: string; value: string; d
   const { c } = useTheme();
   return (
     <View style={[kitStyles.stat, { backgroundColor: c.surface }, shadow(c, 1)]}>
-      <Text variant="caption" tone="soft" numberOfLines={1}>
+      <Text variant="caption" tone="soft" numberOfLines={2}>
         {label}
       </Text>
-      <Text variant="title">{value}</Text>
+      <Text variant="title" numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </Text>
       {detail ? (
-        <Text variant="micro" tone="muted" numberOfLines={1}>
+        <Text variant="micro" tone="muted" numberOfLines={2}>
           {detail}
         </Text>
       ) : null}

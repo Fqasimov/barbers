@@ -51,7 +51,7 @@ export default function WhatsAppPack() {
           <Text variant="title">{pack?.left ? i18n.t('waLeft', { n: pack.left }) : i18n.t('waNone')}</Text>
           {pack?.until ? (
             <Text variant="caption" tone="soft">
-              {i18n.t('waUntil', { date: i18n.fullDate(new Date(pack.until)) })}
+              {i18n.t('waUntil', { date: i18n.dayMonth(new Date(pack.until)) })}
             </Text>
           ) : null}
         </View>

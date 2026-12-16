@@ -32,6 +32,7 @@ Route::prefix('admin')->name('admin.')->middleware(AdminSecurityHeaders::class)-
         Route::post('salons/{id}/open-panel', [SalonController::class, 'openPanel'])->name('salons.open_panel');
         Route::post('salons/{id}/extend', [SalonController::class, 'extend'])->name('salons.extend');
         Route::post('salons/{id}/plan', [SalonController::class, 'plan'])->name('salons.plan');
+        Route::post('salons/{id}/location', [SalonController::class, 'location'])->name('salons.location');
 
         Route::get('users', [UserController::class, 'index'])->name('users');
         Route::get('users/{id}', [UserController::class, 'show'])->name('users.show');

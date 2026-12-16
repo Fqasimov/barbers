@@ -51,6 +51,8 @@ export type Salon = {
   address: string;
   district: string;
   coords: Coords;
+  /** False when the salon hasn't picked its spot yet (coords are then only the city centre): kept off the map. */
+  located?: boolean;
   priceLevel: PriceLevel;
   tone: ToneName;
   /** Aggregate from the platform before this device's reviews. */
