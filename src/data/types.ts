@@ -63,6 +63,8 @@ export type Salon = {
   /** Per weekday (0 = Sunday): opening hours, or null when closed. Wins over hours + closedDays when sent. */
   hoursWeek?: ({ open: string; close: string } | null)[] | null;
   logoUrl?: string | null;
+  /** The salon's uploaded photos (first = cover). */
+  photos?: string[];
   phone: string;
   /** WhatsApp number in international format, digits only. */
   whatsapp: string;

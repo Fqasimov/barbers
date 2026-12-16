@@ -104,8 +104,8 @@ export default function SalonDetails() {
   return (
     <AuthLayout title={i18n.t('detailsTitle')} footer={<Button label={i18n.t('save')} onPress={save} loading={busy} />}>
       <PhotoField
-        label={i18n.t('fLogo')}
-        hint={i18n.t('logoHint')}
+        label={i18n.t(business?.subscription?.plan === 'ferdi' ? 'fProfilePhoto' : 'fLogo')}
+        hint={i18n.t(business?.subscription?.plan === 'ferdi' ? 'profilePhotoHint' : 'logoHint')}
         url={business?.logoUrl}
         placeholderIcon={Store}
         onPick={(uri) => run((token) => businessApi.uploadLogo(token, uri), i18n.t('savedToast'))}

@@ -285,7 +285,9 @@ export function PartnersMap() {
       for (const v of venues) {
         const icon = L.divIcon({
           className: 'pin',
-          html: `<span class="pin-body"><span class="star">★</span>${v.rating.toFixed(1)}</span>`,
+          html: `<span class="pin-body${v.logo ? ' has-logo' : ''}">${
+            v.logo ? `<img class="pin-logo" src="${encodeURI(v.logo).replace(/"/g, '%22')}" alt="">` : ''
+          }<span class="star">★</span>${v.rating.toFixed(1)}</span>`,
           iconSize: [0, 0],
         });
         const mk = L.marker([v.coords.latitude, v.coords.longitude], {

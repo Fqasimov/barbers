@@ -1331,6 +1331,16 @@ a.store:active {
   transform: translateX(-50%) rotate(45deg);
   z-index: -1;
 }
+.pin-body.has-logo {
+  padding-left: 3px;
+}
+.pin-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--band-ink);
+}
 .pin-body .star {
   color: var(--silver-hi);
   font-size: 11px;

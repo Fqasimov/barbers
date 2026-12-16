@@ -208,7 +208,7 @@ export function MapCanvas({ items, activeId, origin, onSelect, insets }: MapCanv
                   accessibilityLabel={`${item.salon.name}, ★ ${i18n.rating(item.live.rating)}`}
                   style={[styles.pin, { left: p.x - 30, top: p.y - 34, zIndex: active ? 10 : 1 }]}
                 >
-                  <RatingPin rating={item.live.rating} active={active} best={i === 0} />
+                  <RatingPin rating={item.live.rating} active={active} best={i === 0} image={item.salon.logoUrl || item.salon.photos?.[0]} />
                 </Pressable>
               );
             })}

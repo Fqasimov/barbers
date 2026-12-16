@@ -96,6 +96,8 @@ export type Venue = {
   reviewCount: number;
   tone: string;
   photo: string | null;
+  /** The salon's logo / profile photo, shown in its map pin. */
+  logo?: string | null;
   /** Digits only, international; empty when the salon has none. */
   whatsapp?: string;
   /** app: book in yazılnow. link: the salon's own page (bookingUrl), else WhatsApp. */
@@ -135,6 +137,7 @@ type ApiSalon = {
   review_count: number;
   tone: string;
   photos: string[];
+  logo_url?: string | null;
   whatsapp?: string;
   booking?: 'app' | 'link';
   booking_url?: string | null;
@@ -155,7 +158,8 @@ export async function loadVenues(): Promise<Venue[]> {
       rating: s.rating,
       reviewCount: s.review_count,
       tone: s.tone,
-      photo: s.photos?.[0] ?? null,
+      photo: s.photos?.[0] ?? s.logo_url ?? null,
+      logo: s.logo_url ?? null,
       whatsapp: s.whatsapp ?? '',
       booking: s.booking ?? 'app',
       bookingUrl: s.booking_url ?? null,

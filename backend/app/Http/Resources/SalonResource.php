@@ -61,7 +61,19 @@ class SalonResource extends JsonResource
             'amenities' => array_map(fn ($a) => Loc::fill($a), $this->amenities ?? []),
             'photos' => $this->photos->map(fn ($p) => $p->url())->values()->all(),
             'services' => ServiceResource::collection($this->services)->resolve($request),
-            'masters' => MasterResource::collection($this->masters)->resolve($request),
+            'masters' => $this->mastersWithPhotos($request),
         ];
+    }
+
+    /** Fərdi is one person: a master without their own photo shows the salon's profile photo. */
+    private function mastersWithPhotos(Request $request): array
+    {
+        $masters = MasterResource::collection($this->masters)->resolve($request);
+        $logo = $this->resource->logoUrl();
+        if (! $logo || $this->resource->planId() !== 'ferdi') {
+            return $masters;
+        }
+
+        return array_map(fn (array $m) => array_merge($m, ['photo_url' => $m['photo_url'] ?: $logo]), $masters);
     }
 }

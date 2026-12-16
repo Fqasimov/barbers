@@ -58,9 +58,11 @@ export function MapCanvas({ items, activeId, origin, showsUser, onSelect, insets
   const tracking = settled !== signature;
   useEffect(() => {
     if (!tracking) return;
-    const t = setTimeout(() => setSettled(signature), 700);
+    // Pins with a salon picture wait for it to load before freezing.
+    const pics = items.some((i) => i.salon.logoUrl || i.salon.photos?.length);
+    const t = setTimeout(() => setSettled(signature), pics ? 2500 : 700);
     return () => clearTimeout(t);
-  }, [signature, tracking]);
+  }, [signature, tracking]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const initialRegion = useMemo<Region>(() => {
     const b = boundsOf([origin, ...items.map((i) => i.salon.coords)]);
@@ -118,7 +120,7 @@ export function MapCanvas({ items, activeId, origin, showsUser, onSelect, insets
             onPress={() => onSelect(item.salon.id)}
             accessibilityLabel={`${item.salon.name}, ★ ${i18n.rating(item.live.rating)}`}
           >
-            <RatingPin rating={item.live.rating} active={active} best={i === 0} />
+            <RatingPin rating={item.live.rating} active={active} best={i === 0} image={item.salon.logoUrl || item.salon.photos?.[0]} />
           </Marker>
         );
       })}

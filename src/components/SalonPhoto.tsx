@@ -10,7 +10,7 @@ import { fonts, tones } from '@/theme/tokens';
 import { Text } from './ui/Text';
 
 type Props = {
-  salon: Pick<Salon, 'id' | 'name' | 'tone'>;
+  salon: Pick<Salon, 'id' | 'name' | 'tone'> & Partial<Pick<Salon, 'logoUrl' | 'photos'>>;
   width: number | '100%';
   height: number;
   radius?: number;
@@ -39,7 +39,13 @@ export const SalonPhoto = memo(function SalonPhoto({
   style,
   children,
 }: Props) {
-  const photo = salonPhotos[salon.id];
+  // Small spots (lists, map card) show the salon's own picture (logo / profile photo) first; large
+  // covers show its first photo first. Then a bundled demo photo, then the initials.
+  const cover = salon.photos?.[0] || null;
+  const logo = salon.logoUrl || null;
+  const small = typeof height === 'number' && height <= 96;
+  const uri = small ? (logo ?? cover) : (cover ?? logo);
+  const photo = uri ? { uri } : salonPhotos[salon.id];
   const tone = tones[salon.tone];
   return (
     <View

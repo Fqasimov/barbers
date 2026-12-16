@@ -1203,6 +1203,12 @@ export const strings = {
     'Показывается на карте, на странице салона и в панели. Лучше квадратное изображение.',
     'Shown on the map, the salon page and the panel. A square image works best.',
   ),
+  fProfilePhoto: L('Profil şəkli', 'Фото профиля', 'Profile photo'),
+  profilePhotoHint: L(
+    'Tətbiqdə, xəritədə və bron səhifənizdə adınızın yanında görünür. Kvadrat şəkil ən yaxşısıdır.',
+    'Показывается в приложении, на карте и на вашей странице записи. Лучше квадратное фото.',
+    'Shown next to your name in the app, on the map and on your booking page. A square photo works best.',
+  ),
   fMasterPhoto: L('Ustanın şəkli', 'Фото мастера', "Master's photo"),
   masterPhotoHint: L(
     'Müştərilər bron edərkən ustanı tanıyır.',
