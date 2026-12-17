@@ -7,6 +7,7 @@ use App\Models\AdminAction;
 use App\Models\Booking;
 use App\Models\Review;
 use App\Models\User;
+use App\Rules\V;
 use App\Services\AccountDeletion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -59,6 +60,22 @@ class UserController extends Controller
         AdminAction::record($request, 'user.sign_out', $user, "Signed {$user->email} out of {$n} session(s)");
 
         return back()->with('status', "Signed out of {$n} session(s). They sign in again with their password or a code.");
+    }
+
+    /**
+     * Sets a new password (the old one can't be shown: only its hash is stored). Every signed-in
+     * device and "Continue as …" is signed out, so the new password is needed everywhere. Logged.
+     */
+    public function password(Request $request, string $id): RedirectResponse
+    {
+        $user = User::query()->findOrFail($id);
+        $data = $request->validate(['password' => ['required', ...V::password()]]);
+        $user->forceFill(['password' => $data['password'], 'email_verified_at' => $user->email_verified_at ?? now()])->save();
+        $user->tokens()->delete();
+        $user->deviceLogins()->delete();
+        AdminAction::record($request, 'user.password', $user, "Set a new password for {$user->email}");
+
+        return back()->with('status', "New password set for {$user->email}. They are signed out everywhere and sign in with it.");
     }
 
     /** The same deletion as "Delete account" in the app. The email must be typed to confirm. */

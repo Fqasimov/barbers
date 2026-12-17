@@ -36,6 +36,7 @@ Route::prefix('admin')->name('admin.')->middleware(AdminSecurityHeaders::class)-
 
         Route::get('users', [UserController::class, 'index'])->name('users');
         Route::get('users/{id}', [UserController::class, 'show'])->name('users.show');
+        Route::post('users/{id}/password', [UserController::class, 'password'])->name('users.password');
         Route::post('users/{id}/sign-out', [UserController::class, 'signOut'])->name('users.signout');
         Route::post('users/{id}/delete', [UserController::class, 'destroy'])->name('users.delete');
 

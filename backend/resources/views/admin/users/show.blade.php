@@ -41,6 +41,12 @@
   <div class="stack">
     <section class="card">
       <div class="card-head"><h2>Account</h2></div>
+      <form class="action-form" method="post" action="{{ route('admin.users.password', $user->id) }}" data-confirm="Set a new password for {{ $user->email }}? They are signed out everywhere.">
+        @csrf
+        <p class="small soft">Passwords can't be shown, only replaced. 8+ characters, letters and digits. Tell the owner the new one.</p>
+        <label class="field">New password<input type="password" name="password" maxlength="64" autocomplete="new-password" required></label>
+        <button class="btn btn-ink" type="submit">Set password</button>
+      </form>
       <form class="action-form" method="post" action="{{ route('admin.users.signout', $user->id) }}" data-confirm="Sign {{ $user->email }} out on every device?">
         @csrf
         <p class="small soft">Sign out on every device: a lost phone or a shared account. They sign in again with their password or a code.</p>

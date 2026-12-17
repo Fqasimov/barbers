@@ -208,6 +208,15 @@ class AdminTest extends TestCase
         $this->postJson('/api/auth/handoff', ['code' => str_repeat('a', 64)])->assertStatus(401);
     }
 
+    public function test_admin_sets_a_new_password(): void
+    {
+        $this->signIn();
+        $user = \App\Models\User::factory()->create(['email_verified_at' => now()]);
+        $this->post("/admin/users/{$user->id}/password", ['password' => 'Newpass123'])->assertRedirect();
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('Newpass123', $user->fresh()->password));
+        $this->post("/admin/users/{$user->id}/password", ['password' => 'short'])->assertSessionHasErrors('password');
+    }
+
     public function test_approve_suspend_and_reinstate_a_salon(): void
     {
         $admin = $this->signIn();
