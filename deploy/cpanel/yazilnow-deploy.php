@@ -80,6 +80,12 @@ $zip->close();
 @unlink($home.'/public_html/.ftp-deploy-sync-state.json');
 @unlink($api.'/.ftp-deploy-sync-state.json');
 echo 'Unpacked ', count($names), " files\n";
+// Uploaded pictures (logos, salon and master photos) are served from /storage: the link from the
+// web root to yazilnow-api/storage/app/public. Without it every picture URL is a 404.
+$link = $home.'/public_html/storage';
+if (! file_exists($link) && ! is_link($link)) {
+    echo @symlink($api.'/storage/app/public', $link) ? "Linked /storage\n" : "Could not link /storage\n";
+}
 
 if (function_exists('opcache_reset')) {
     @opcache_reset();
