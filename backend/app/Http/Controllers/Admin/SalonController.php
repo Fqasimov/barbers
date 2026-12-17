@@ -130,7 +130,8 @@ class SalonController extends Controller
     {
         $request->merge([
             'email' => mb_strtolower(trim((string) $request->input('email'))),
-            'slug' => mb_strtolower(trim((string) $request->input('slug'))),
+            // "Leyla Salon", "Gülnarə.Bəy" → leyla-salon, gulnare-bey: spaces, Azerbaijani letters and dots are fixed, not refused.
+            'slug' => Str::limit(trim(Str::slug(strtr((string) $request->input('slug'), ['ə' => 'e', 'Ə' => 'e'])), '-'), 30, ''),
             'phone' => self::azPhone((string) $request->input('phone')),
         ]);
         $data = $request->validate([
