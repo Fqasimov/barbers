@@ -1,26 +1,27 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, type Href } from 'expo-router';
 import {
   BarChart3,
   BellRing,
   Building2,
-  ListTodo,
-  LifeBuoy,
-  MessageCircle,
-  MousePointerClick,
-  QrCode,
-  UserCog,
   CalendarDays,
   Camera,
   CheckCircle2,
   Circle,
   Clock,
   Hourglass,
+  LifeBuoy,
+  ListTodo,
   LogOut,
+  MessageCircle,
   MessageSquareText,
+  MessagesSquare,
+  MousePointerClick,
+  Plus,
+  QrCode,
   Scissors,
   Store,
+  UserCog,
   Users,
-  Plus,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -404,6 +405,7 @@ export default function BusinessDashboard() {
           </Text>
           <Card>
             <MenuRow icon={QrCode} title={i18n.t('qrTitle')} onPress={() => router.push('/business/qr')} />
+            <MenuRow icon={MessagesSquare} title={i18n.t('arTitle')} onPress={() => router.push('/business/auto-reply' as Href)} />
             <MenuRow
               icon={MousePointerClick}
               title={i18n.t('clicksTitle')}

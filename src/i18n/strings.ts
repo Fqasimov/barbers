@@ -1215,6 +1215,39 @@ export const strings = {
     'Показывается на карте, на странице салона и в панели. Лучше квадратное изображение.',
     'Shown on the map, the salon page and the panel. A square image works best.',
   ),
+  arTitle: L('WhatsApp və Instagram avto-cavab', 'Автоответ WhatsApp и Instagram', 'WhatsApp & Instagram auto-reply'),
+  arBody: L(
+    'Sizə ilk dəfə yazan hər kəs avtomatik salam və bron linkinizi alsın. Mətni kopyalayın və aşağıdakı addımlarla WhatsApp Business və Instagram-a qoyun: hər biri 2 dəqiqə çəkir.',
+    'Каждый, кто пишет вам впервые, автоматически получит приветствие и вашу ссылку для записи. Скопируйте текст и вставьте его в WhatsApp Business и Instagram по шагам ниже: по 2 минуты.',
+    'Everyone who writes to you for the first time gets a welcome and your booking link automatically. Copy a text and paste it into WhatsApp Business and Instagram with the steps below: 2 minutes each.',
+  ),
+  arNoLink: L(
+    'Bron linkiniz hələ yoxdur. Əvvəlcə "Salon haqqında" bölməsində səhifə ünvanı seçin.',
+    'У вас ещё нет ссылки для записи. Сначала выберите адрес страницы в разделе «О салоне».',
+    'You have no booking link yet. Pick a page address in Salon details first.',
+  ),
+  arCopy: L('Mətni kopyala', 'Скопировать текст', 'Copy text'),
+  arCopied: L('Kopyalandı', 'Скопировано', 'Copied'),
+  arWhatsappSteps: L(
+    '1. WhatsApp Business tətbiqini açın.\n2. Ayarlar → Biznes alətləri → Salamlama mesajı.\n3. "Salamlama mesajı göndər"i yandırın.\n4. Mətni yapışdırın, Alıcılar: "Hamı" → Yadda saxla.',
+    '1. Откройте WhatsApp Business.\n2. Настройки → Инструменты для бизнеса → Приветственное сообщение.\n3. Включите «Отправлять приветственное сообщение».\n4. Вставьте текст, Получатели: «Все» → Сохранить.',
+    '1. Open WhatsApp Business.\n2. Settings → Business tools → Greeting message.\n3. Turn on "Send greeting message".\n4. Paste the text, Recipients: "Everyone" → Save.',
+  ),
+  arWhatsappNote: L(
+    'Yalnız WhatsApp Business tətbiqində var (adi WhatsApp-da yox). İlk dəfə yazana və 14 gün susandan sonra yazana göndərilir.',
+    'Есть только в WhatsApp Business (не в обычном WhatsApp). Уходит тем, кто пишет впервые или после 14 дней тишины.',
+    'Only in the WhatsApp Business app (not regular WhatsApp). Sent to first-time writers and after 14 days of silence.',
+  ),
+  arInstagramSteps: L(
+    '1. Instagram-da peşəkar (biznes və ya müəllif) hesab olmalıdır.\n2. Meta Business Suite tətbiqini və ya business.facebook.com-u açın.\n3. Gələnlər qutusu → Avtomatlaşdırmalar → Ani cavab.\n4. Instagram-ı seçin, yandırın, mətni yapışdırın → Yadda saxla.',
+    '1. В Instagram нужен профессиональный аккаунт (бизнес или автор).\n2. Откройте приложение Meta Business Suite или business.facebook.com.\n3. Входящие → Автоматизация → Мгновенный ответ.\n4. Выберите Instagram, включите, вставьте текст → Сохранить.',
+    '1. Instagram needs a professional (business or creator) account.\n2. Open the Meta Business Suite app or business.facebook.com.\n3. Inbox → Automations → Instant reply.\n4. Pick Instagram, turn it on, paste the text → Save.',
+  ),
+  arInstagramNote: L(
+    'Sizə ilk dəfə Direct-ə yazan hər kəsə göndərilir. Linki həm də profilinizin bio-suna qoyun.',
+    'Уходит каждому, кто впервые пишет вам в Direct. Ссылку также поставьте в био профиля.',
+    'Sent to everyone who first writes to your Direct. Put the link in your profile bio too.',
+  ),
   fProfilePhoto: L('Profil şəkli', 'Фото профиля', 'Profile photo'),
   profilePhotoHint: L(
     'Tətbiqdə, xəritədə və bron səhifənizdə adınızın yanında görünür. Kvadrat şəkil ən yaxşısıdır.',
